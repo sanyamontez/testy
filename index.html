@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тести 💙</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#eaf3fd; --bg2:#f1ecfb;
+  --blue:#8dbbea; --blue-d:#5b93cf; --lav:#b4a2e6; --lav-d:#8d76d6;
+  --card:#ffffffe0; --ink:#3b3f5c; --muted:#7c809c; --line:#e2e3f2;
+  --ok:#6cc79a; --ok-bg:#e3f6ec; --bad:#ec8a9a; --bad-bg:#fde8ec;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);
+  background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;min-height:100vh}
+.wrap{max-width:660px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:26px;margin:6px 0 4px;font-weight:800}
+h2{font-size:18px;margin:22px 0 10px;font-weight:800;display:flex;align-items:center;gap:8px}
+.sub{color:var(--muted);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 6px 20px #8d76d614}
+.grid{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.cat{display:flex;align-items:center;gap:12px;cursor:pointer;transition:transform .15s;padding:13px 14px}
+.cat:active{transform:scale(.98)}
+.cat .ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:21px;
+  background:linear-gradient(135deg,#d9e9fb,#e6def9);flex:none}
+.cat.main .ico{background:linear-gradient(135deg,var(--blue),var(--lav))}
+.cat .t{font-weight:700;line-height:1.25}
+.cat .m{font-size:13px;color:var(--muted)}
+.bar{height:7px;background:#eceef8;border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--lav));border-radius:9px;transition:width .3s}
+.btn{border:0;border-radius:14px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;
+  background:linear-gradient(135deg,var(--blue),var(--lav));color:#fff;box-shadow:0 4px 12px #8d76d633}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:#fff;color:var(--lav-d);border:1.5px solid #ddd5f5;box-shadow:none}
+.btn.small{padding:8px 12px;font-size:14px;border-radius:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.back{background:none;border:0;font:inherit;color:var(--lav-d);font-weight:700;cursor:pointer;padding:6px 0}
+.pill{font-size:13px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--muted);font-weight:700;white-space:nowrap}
+.q{font-size:18px;font-weight:700;line-height:1.45;margin:4px 0 16px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;
+  padding:12px 14px;margin-bottom:9px;font:inherit;font-size:16px;line-height:1.35;color:var(--ink);cursor:pointer;transition:all .15s}
+.opt:hover:not(:disabled){border-color:#cbbef0;background:#faf8ff}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.sel{border-color:var(--lav);background:#f3effd}
+.opt.miss{border-color:var(--ok);border-style:dashed;background:#f3fbf7}
+.kch{background:#f4f1fd;border-radius:14px;padding:10px 12px;margin:6px 0 12px;font-size:15px;line-height:1.45}.kch div+div{margin-top:5px}.kch b{color:var(--lav-d)}
+.krow{border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:9px;background:#fff}.krow.ok{border-color:var(--ok);background:var(--ok-bg)}.krow.bad{border-color:var(--bad);background:var(--bad-bg)}
+.krow .lt{font-weight:700;margin-bottom:7px;line-height:1.4}.krow .cr{font-size:14px;font-weight:700;color:#2f8a5c;margin-top:6px}
+.ksub{font-size:13px;font-weight:800;color:var(--muted);margin:10px 0 6px}
+.opt .mk{float:right;font-weight:800;margin-left:8px}
+.fb{border-radius:14px;padding:11px 14px;margin:4px 0 12px;font-weight:600;line-height:1.4}
+.fb.ok{background:var(--ok-bg);color:#2f8a5c}
+.fb.bad{background:var(--bad-bg);color:#b84a5d}
+.badge{align-self:center;background:#e6f6ee;color:#2e7d57;font-weight:800;font-size:13px;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.case .scn{background:#f4f1fd;border-radius:14px;padding:12px 14px;margin:10px 0;line-height:1.55;font-size:15px}
+.case .cq{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin:12px 0}
+.case .cq .qt{font-weight:800;line-height:1.4;margin-bottom:8px}
+.case textarea{width:100%;min-height:96px;resize:vertical;font:inherit;font-size:15px;line-height:1.5;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);outline:none}
+.case textarea:focus{border-color:var(--lav-d)}
+.case textarea[readonly]{background:#faf9ff}
+.case .fb{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.5}
+.case .fb.s2{background:var(--ok-bg)}.case .fb.s1{background:#fff6dc}.case .fb.s0{background:var(--bad-bg)}
+.case .fb .v{font-weight:800;margin-bottom:4px}
+.case .fb .imp{margin-top:6px;padding-top:6px;border-top:1px dashed #0002}
+.case .skill{border:2px dashed var(--line);border-radius:16px;padding:12px;margin:16px 0}
+.case .grade{background:linear-gradient(135deg,#dfeaff,#e8dffc);border-radius:18px;padding:16px;margin:14px 0;text-align:center}
+.case .grade .big{font-size:40px;font-weight:900;color:#4a4f7a}
+.case .sumtxt{text-align:left;margin-top:8px;line-height:1.55;font-size:15px}
+.case ul{margin:6px 0;padding-left:20px}
+.acc{margin:12px 0}
+.accb .acc{margin:8px 0}.accb .acch{font-size:15px;font-weight:700;padding:11px 12px;align-items:flex-start;border-radius:14px}
+.refq{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}.refn{font-size:12px;font-weight:700;color:var(--lav-d);margin-bottom:4px}.refh{font-weight:800;font-size:16px;line-height:1.4;margin-bottom:8px}.refq .refans{background:none;padding:0}
+.refans{background:#f7f5fe;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.55}
+.refans p{margin:6px 0}.refans ul{margin:6px 0;padding-left:20px}.refans li{margin:3px 0}
+.acch{display:flex;align-items:center;gap:10px;cursor:pointer;padding:13px 14px;background:#ffffffd0;border:1px solid var(--line);border-radius:16px;font-weight:800;font-size:17px}
+.acch .acct{flex:1}.acch .accs{font-size:13px;font-weight:600;color:var(--muted)}
+.acch .chev{transition:transform .2s;color:var(--lav-d)}
+.acc.closed .chev{transform:rotate(-90deg)}
+.acc.closed .accb{display:none}
+.accb{padding:10px 0 0}
+.sh table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sh th{background:#ece9fb;font-size:13px;text-align:left;padding:9px 10px;color:#5b5f86}
+.sh td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top;font-size:15px}
+.sh td.l{width:42%;font-weight:700;color:#4a4f7a}
+.sh td.l small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.sh .tin{padding:9px 10px;font-size:15px;margin:2px 0;border-radius:10px;border-width:2px}
+.sh select{width:100%;padding:10px;font:inherit;font-size:15px;border-radius:10px;border:2px solid var(--line);background:#fff}
+.sh select.ok{border-color:#58b98a;background:var(--ok-bg)}.sh select.bad{border-color:#e08a9a;background:var(--bad-bg)}
+.sh .lab{font-size:12px;color:var(--lav-d);font-weight:700}
+.sh tr.exp td{background:#fff6f8;color:#7a3a48;font-size:14px;line-height:1.5}
+.sh .task{background:#f4f1fd;border-radius:14px;padding:12px 14px;margin:10px 0;font-size:15px;line-height:1.55}
+.sh .score{font-weight:800;font-size:18px;margin:12px 0}
+.corr{font-size:13px;font-weight:800;color:#2f8a5c;margin:0 2px 6px;overflow-wrap:break-word}
+.why{font-weight:500;font-size:14px;margin-top:8px;line-height:1.5;color:#7a3a48}
+.why .small-muted{color:#8a6a73}
+.tin{width:100%;box-sizing:border-box;padding:13px 14px;font-size:17px;border-radius:14px;border:2px solid var(--line);background:#fff;margin:6px 0 4px;outline:none;font-family:inherit}
+.tin:focus{border-color:#a9b8f0}
+.tin.ok{border-color:#58b98a;background:var(--ok-bg);color:#2f8a5c;font-weight:700}
+.tin.bad{border-color:#e08a9a;background:var(--bad-bg);color:#b84a5d}
+.sch{overflow-x:auto;margin:4px 0 8px}
+table.et{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:10px;overflow:hidden}
+table.et th{background:#eee9fb;padding:5px 4px;font-size:12px;line-height:1.2}table.et th small{font-weight:500;color:var(--muted)}
+table.et td{border-top:1px solid var(--line);padding:5px 4px;text-align:center;white-space:nowrap}
+table.et td.l{font-weight:800;text-align:left;background:#f7f5fd;padding-left:6px}
+.sch-wrap .sub{font-weight:800;margin:12px 0 4px;font-size:15px}
+.sch-wrap ol.stp{margin:4px 0;padding-left:20px;font-size:14px;line-height:1.55}.sch-wrap ol.stp li{margin:3px 0}
+.tip{background:#fff8e1;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.55;margin:8px 0}
+.ex{background:#f4f1fd;border-radius:14px;padding:10px 12px;margin:8px 0}.ex .exh{font-weight:800}
+.ex table.et td{white-space:normal}.fx{color:#9a9ab5;font-style:italic}
+details.hint2{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:10px 0}
+details.hint2 summary{cursor:pointer;font-weight:700;color:var(--lav-d)}
+details.hint{margin:4px 0 6px;font-size:14px;color:#6b6f9a}
+details.hint summary{cursor:pointer;padding:4px 0}
+.nums{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.num{width:36px;height:36px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
+.num.done{background:#e6def9;border-color:#cfc2f2;color:var(--lav-d)}
+.num.cur{border-color:var(--blue-d);color:var(--blue-d);box-shadow:0 0 0 2px #5b93cf33}
+.big{font-size:54px;font-weight:800;text-align:center;margin:6px 0;background:linear-gradient(135deg,var(--blue-d),var(--lav-d));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.center{text-align:center}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;position:sticky;top:8px;z-index:5}
+.seg button{flex:1;white-space:nowrap;border:0;background:none;padding:9px 2px;border-radius:10px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer;font-size:13px}
+.seg button.on{background:linear-gradient(135deg,#d9e9fb,#e6def9);color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip.okc{background:#e3f6ec;border-color:#58b98a;color:#2f8a5c}.chip.badc{background:#fdeaee;border-color:#e08a9a;color:#b84a5d}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
+.chip.on{border-color:var(--lav);color:var(--lav-d);background:#f3effd}
+.chip.on.okc,.chip.okc{background:#e3f6ec;border-color:#58b98a;color:#2f8a5c}.chip.on.badc,.chip.badc{background:#fdeaee;border-color:#e08a9a;color:#b84a5d}
+select{font:inherit;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);width:100%}
+label.l{display:block;font-size:13px;color:var(--muted);font-weight:700;margin:10px 0 5px}
+.review{border-top:1px solid var(--line);padding:12px 0}
+.review:first-child{border-top:0;padding-top:0}
+.small-muted{font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px;text-align:center}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:12px;color:var(--muted)}
+.modal{position:fixed;inset:0;background:#3b3f5c55;display:grid;place-items:center;padding:20px;z-index:9}
+.modal .card{max-width:380px;width:100%;background:#fff}
+.hist{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.hist:first-child{border-top:0}
+.fade{animation:f .25s ease}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.lcard .lt{font-weight:800;font-size:17px;line-height:1.35;margin-bottom:8px;display:flex;gap:10px}
+.lcard .ln{flex:none;width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,#d9e9fb,#e6def9);display:grid;place-items:center;font-size:14px}
+.lcard ul{margin:0 0 12px;padding-left:20px;line-height:1.5}
+.lcard li{margin-bottom:6px}
+.lcard b{color:var(--lav-d)}
+.lcard.done{border-color:#bfe6cf;background:#f6fcf8}
+.lcard.done .lbtn{color:#2f8a5c;border-color:#bfe6cf}
+.tw{overflow-x:auto;margin:4px 0 12px;border-radius:12px;border:1px solid var(--line)}
+.tw table{border-collapse:collapse;width:100%;font-size:14.5px;background:#fff}
+.tw th{background:linear-gradient(135deg,#e3eefb,#ece6fa);text-align:left;padding:8px 10px;font-weight:800;white-space:nowrap}
+.tw td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
+.tw tr:nth-child(even) td{background:#faf9ff}
+.tw td b{color:var(--blue-d)}
+.search{width:100%;font:inherit;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);outline:none}
+.search:focus{border-color:var(--lav)}
+.loading{text-align:center;padding:80px 0;color:var(--muted);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="loading">Завантажую тести… 💙</div></div>
+
+<script>
+/* ================== ДАНІ ================== */
+let SUBJ = [], ALL = [], byId = {}, CATS = {};
+const ORDERED = new Set(["tft","tor"]);
+const KEY = "quiz-progress-v2";
+let S = load();
+function load(){ try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.practice) return Object.assign(fresh(), s); }catch(e){} return fresh(); }
+function fresh(){ return { practice:{}, endless:{}, exam:null, history:[], endlessScope:"all", learned:{}, open:{}, cases:{} }; }
+/* ---- надійне збереження: localStorage + IndexedDB (копія), відновлення після закриття програми ---- */
+const IDB_NAME="quiz-backup";
+function idbOpen(){ return new Promise((res,rej)=>{ try{ const r=indexedDB.open(IDB_NAME,1); r.onupgradeneeded=()=>r.result.createObjectStore("kv"); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }catch(e){ rej(e); } }); }
+function idbPut(v){ idbOpen().then(db=>{ const t=db.transaction("kv","readwrite"); t.objectStore("kv").put(v,KEY); t.oncomplete=()=>db.close(); }).catch(()=>{}); }
+function idbGet(){ return idbOpen().then(db=>new Promise(res=>{ const r=db.transaction("kv").objectStore("kv").get(KEY); r.onsuccess=()=>{ db.close(); res(r.result||null); }; r.onerror=()=>res(null); })).catch(()=>null); }
+function save(){ S._t=Date.now(); let j; try{ j=JSON.stringify(S); }catch(e){ return; } try{ localStorage.setItem(KEY, j); }catch(e){} idbPut(j); }
+window.__restore = Promise.race([ idbGet().then(j=>{ if(!j) return; try{ const b=JSON.parse(j); if(b && b.practice && (b._t||0)>(S._t||0)) S=Object.assign(fresh(), b); }catch(e){} }), new Promise(r=>setTimeout(r,2000)) ]).catch(()=>{});
+try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+addEventListener("pagehide",()=>{ try{ save(); }catch(e){} });
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden"){ try{ save(); }catch(e){} } });
+
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $app = document.getElementById("app");
+
+/* scope: "all" | "S:anat" | id категорії */
+function qsOf(scope){
+  if(scope==="all") return ALL;
+  if(scope.startsWith("S:")) return ALL.filter(q=>q.subj===scope.slice(2));
+  return ALL.filter(q=>q.cat===scope);
+}
+function scopeName(scope){
+  if(scope==="all") return "Усі предмети";
+  if(scope.startsWith("S:")){ const s=SUBJ.find(x=>x.id===scope.slice(2)); return s.icon+" "+s.name+" — усі теми"; }
+  return CATS[scope] ? CATS[scope].icon+" "+CATS[scope].name : "Тема";
+}
+
+let view = {name:"home"}, picked = null, tab = "learn";
+function go(v){ view=v; picked=null; S.lv=(v&&v.name!=="home")?v:null; save(); render(); window.scrollTo(0,0); }
+
+/* ================== СПІЛЬНЕ: картка питання з миттєвою перевіркою ================== */
+let typedVal={};
+const LOOK={"а":"a","е":"e","о":"o","р":"p","с":"c","х":"x","у":"y","і":"i","к":"k","м":"m","т":"t"};
+const normT = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[аеорсхуікмт]/g,c=>LOOK[c]).replace(/æ/g,"ae").replace(/œ/g,"oe").replace(/j/g,"i").replace(/[^a-z]+/g," ").trim();
+let decVal={};
+function tw(q,v){ v=normT(v); return q.dm ? (v.match(/^[a-z]+/)||[v])[0] : v; }
+function pickDec(id,v){ decVal[id]=v; document.querySelectorAll("#decrow .chip").forEach(b=>b.classList.toggle("on",b.dataset.v===v)); const m=document.getElementById("decmsg"); if(m) m.textContent=""; }
+function typedSubmit(fn,id){
+  const el=document.getElementById("ti"); if(!el||!el.value.trim()) return;
+  const q=byId[id];
+  if(q.dm && !decVal[id]){ const m=document.getElementById("decmsg"); if(m) m.textContent="Обери ще "+(q.dk==="N"?"відміну":"групу")+" 👆"; return; }
+  typedVal[id]=el.value;
+  const w=tw(q,el.value), words=[q.o[0]].concat(q.alt||[]), hit=words.find(x=>normT(x)===w);
+  const decOk=!q.dm || (hit && q.dm[hit]===decVal[id]);
+  window[fn](hit && decOk ? q.a : -1);
+}
+function diagnose(q,t){
+  if(q.nd) return "";
+  const cw=q.w||[], tw=normT(t).split(" ").filter(Boolean), out=[];
+  if(tw.length!==cw.length) out.push(`<div class="why">У правильній відповіді слів: <b>${cw.length}</b>, а в тебе ${tw.length}. Перевір, чи записала всі слова терміну в потрібному порядку.</div>`);
+  cw.forEach((w,i)=>{
+    const x=tw[i]; if(x!==undefined && x===normT(w.c)) return;
+    let m;
+    if(x===undefined) m=`<b>Слово ${i+1}</b> пропущено. Має бути <b>${esc(w.c)}</b>.`;
+    else{
+      m=`<b>Слово ${i+1}:</b> у тебе «${esc(x)}», а правильно <b>${esc(w.c)}</b>.`;
+      const hit=w.f?Object.entries(w.f).find(([k])=>normT(k)===x):null;
+      m+= hit ? ` Це справжня форма, але <b>${esc(hit[1])}</b>, а потрібна інша.` : ` Такої форми в цього слова немає: перевір основу та закінчення.`;
+    }
+    out.push(`<div class="why">${m}<br><span class="small-muted">${md(w.n)}</span></div>`);
+  });
+  return out.join("");
+}
+function decOpts(q){ return q.dk==="N"?["I","II","III","IV","V"]:["I","II"]; }
+function decRow(q,id,ans){
+  if(ans===null) delete decVal[id];
+  const sel=decVal[id], hit=[q.o[0]].concat(q.alt||[]).find(x=>normT(x)===tw(q,typedVal[id]||"")), corr=q.dm[hit||q.o[0]];
+  return `<div class="small-muted" style="margin:4px 2px">${q.dk==="N"?"До якої відміни належить слово?":"До якої групи належить прикметник?"}</div>
+   <div class="chips" id="decrow" style="margin:4px 0 6px">${decOpts(q).map(v=>{ let c="chip"+(sel===v?" on":""); if(ans!==null){ if(v===corr) c+=" okc"; else if(v===sel) c+=" badc"; }
+     return `<button class="${c}" data-v="${v}" ${ans!==null?"disabled":""} onclick="pickDec('${id}','${v}')">${v}${q.dk==="N"?"":" група"}</button>`; }).join("")}</div><div id="decmsg" class="small-muted" style="color:#b84a5d;min-height:16px"></div>`;
+}
+function okNote(q,id){
+  const v=String(typedVal[id]||""), hit=[q.o[0]].concat(q.alt||[]).find(x=>normT(x)===tw(q,v));
+  if(hit!==q.o[0]) return "";
+  const full=(q.e.match(/\*\*([^*]+)\*\*/)||[])[1]||"";
+  if(normT(v)===normT(full)) return "";
+  return `<div class="why" style="margin-top:6px">Повна словникова форма: ${md(q.e)}</div>`;
+}
+function decFb(q,id){
+  const hit=[q.o[0]].concat(q.alt||[]).find(x=>normT(x)===tw(q,typedVal[id]||"")), corr=q.dm[hit||q.o[0]], sel=decVal[id], what=q.dk==="N"?"відміна":"група";
+  const wordOk=!!hit, decOk=sel===corr;
+  return `<div class="why">Слово: ${wordOk?"✓ правильно":"✗ неправильно"} · ${what[0].toUpperCase()+what.slice(1)}: ${decOk?"✓ правильно":`✗ ти обрала ${esc(sel||"—")}, а потрібна <b>${corr}</b>`}</div>`;
+}
+/* ===== питання з кількома відповідями, порядком і відповідністю (рівні 2–3) ===== */
+const KL="АБВГДЕ";
+let KS={id:null,sel:[]};
+function ksel(id){ if(KS.id!==id) KS={id,sel:[]}; return KS.sel; }
+function normO(t){ return String(t||"").toLowerCase().replace(/ґ/g,"г").replace(/[^а-яіїєa-z0-9]+/g," ").trim(); }
+function kOk(q,sel){
+  if(!Array.isArray(sel)) return false;
+  if(q.k==="open"){ const t=normO(sel[0]); return !!t && q.kw.some(k=>t.includes(normO(k))); }
+  if(q.k==="order") return sel.length===q.o.length && sel.every((x,i)=>x===i);
+  if(q.k==="match") return sel.length===q.m.length && sel.every((x,i)=>x===q.m[i]);
+  const t=[...sel].sort((a,b)=>a-b); return t.length===q.c.length && t.every((x,i)=>x===q.c[i]);
+}
+function ansText(q){
+  if(q.k==="open") return q.ans;
+  if(q.k==="order") return q.o.map((t,i)=>(i+1)+") "+t).join(" → ");
+  if(q.k==="match") return q.left.map((t,i)=>t+" — "+KL[q.m[i]]+". "+q.o[q.m[i]]).join("; ");
+  if(q.k==="multi") return q.c.map(j=>q.o[j]).join("; ");
+  return q.o[q.a];
+}
+function selText(q,sel){
+  if(!Array.isArray(sel)||!sel.length) return "";
+  if(q.k==="open") return String(sel[0]||"");
+  if(q.k==="order") return sel.map((j,i)=>(i+1)+") "+q.o[j]).join(" → ");
+  if(q.k==="match") return q.left.map((t,i)=>t+" — "+(sel[i]>=0&&sel[i]!=null?KL[sel[i]]:"—")).join("; ");
+  return sel.map(j=>q.o[j]).join("; ");
+}
+function kToggle(id,oi){ const q=byId[id], sel=ksel(id);
+  if(q.k==="order"){ if(!sel.includes(oi)) sel.push(oi); }
+  else { const k=sel.indexOf(oi); if(k>=0) sel.splice(k,1); else sel.push(oi); }
+  render(); }
+function kRemove(id,i){ ksel(id).splice(i,1); render(); }
+function kMatch(id,i,v){ const sel=ksel(id); sel[i]=+v; render(); }
+function kCheck(fn,id){ const q=byId[id], sel=ksel(id).slice();
+  if(q.k==="match"){ for(let i=0;i<q.left.length;i++) if(sel[i]==null) sel[i]=-1; }
+  window[fn](sel); }
+function kRender(q,id,order,ans,onAnswer){
+  const sel=ksel(id), done=ans!==null; let body="", can=false;
+  if(q.k==="multi"){
+    body=`<div class="small-muted" style="margin:-6px 0 10px;font-weight:700">Обери правильних відповідей: ${q.c.length}${done?"":` (обрано ${sel.length})`}</div>`+order.map(oi=>{
+      let cls="opt", mk="";
+      if(done){ const isC=q.c.includes(oi), isS=ans.includes(oi); if(isC&&isS){cls+=" ok";mk="✓";} else if(isC){cls+=" miss";mk="✓";} else if(isS){cls+=" bad";mk="✗";} }
+      else if(sel.includes(oi)) cls+=" sel";
+      return `<button class="${cls}" ${done?"disabled":""} onclick="kToggle('${id}',${oi})">${esc(q.o[oi])}<span class="mk">${mk}</span></button>`; }).join("");
+    can=sel.length>0;
+  } else if(q.k==="order"){
+    if(!done){
+      body=`<div class="small-muted" style="margin:-6px 0 8px;font-weight:700">Тапай події від найранішої до найпізнішої. Натисни на вибрану, щоб прибрати її.</div><div class="ksub">Обери по черзі:</div>`
+        +order.map(oi=>`<button class="opt ${sel.includes(oi)?"":""}" style="${sel.includes(oi)?"opacity:.35":""}" ${sel.includes(oi)?"disabled":""} onclick="kToggle('${id}',${oi})">${esc(q.o[oi])}</button>`).join("")
+        +`<div class="ksub">Твоя послідовність:</div>`+(sel.length?sel.map((j,i)=>`<button class="opt sel" onclick="kRemove('${id}',${i})"><b>${i+1}.</b> ${esc(q.o[j])}</button>`).join(""):`<div class="small-muted" style="margin-bottom:10px">Поки порожньо</div>`);
+      can=sel.length===q.o.length;
+    } else {
+      body=`<div class="ksub">Твоя послідовність:</div>`+ans.map((j,i)=>`<div class="opt ${j===i?"ok":"bad"}"><b>${i+1}.</b> ${esc(q.o[j])}<span class="mk">${j===i?"✓":"✗"}</span></div>`).join("");
+      if(!kOk(q,ans)) body+=`<div class="ksub">Правильний порядок:</div>`+q.o.map((t,i)=>`<div class="opt ok"><b>${i+1}.</b> ${esc(t)}</div>`).join("");
+    }
+  } else if(q.k==="open"){
+    if(!done){
+      body=`<div class="small-muted" style="margin:-6px 0 8px;font-weight:700">Варіантів немає. Напиши відповідь своїми словами (достатньо головного слова чи терміна).</div><textarea id="oa" rows="3" style="width:100%;box-sizing:border-box;padding:12px;font:inherit;font-size:17px;border:2px solid var(--line);border-radius:14px;resize:vertical" placeholder="Твоя відповідь…" oninput="ksel('${id}')[0]=this.value;var b=this.closest('.card').querySelector('button.btn[onclick^=kCheck]');if(b)b.disabled=!this.value.trim()">${esc(sel[0]||"")}</textarea>`;
+      can=(sel[0]||"").trim().length>0;
+    } else {
+      body=`<div class="ksub">Твоя відповідь:</div><div class="opt ${kOk(q,ans)?"ok":"bad"}">${esc(ans[0]||"—")}<span class="mk">${kOk(q,ans)?"✓":"✗"}</span></div><div class="ksub">Еталонна відповідь:</div><div class="opt ok">${esc(q.ans)}</div>`;
+    }
+  } else if(q.k==="match"){
+    const ch=`<div class="kch">${q.o.map((t,j)=>`<div><b>${KL[j]}.</b> ${esc(t)}</div>`).join("")}</div>`;
+    const rows=q.left.map((t,i)=>{ const v=done?ans[i]:(sel[i]==null?-1:sel[i]); let cls="krow", extra="";
+      if(done){ cls+=v===q.m[i]?" ok":" bad"; if(v!==q.m[i]) extra=`<div class="cr">✓ ${KL[q.m[i]]}. ${esc(q.o[q.m[i]])}</div>`; }
+      return `<div class="${cls}"><div class="lt">${i+1}. ${esc(t)}</div><select ${done?"disabled":""} onchange="kMatch('${id}',${i},this.value)"><option value="-1">— обери —</option>${q.o.map((_,j)=>`<option value="${j}" ${v===j?"selected":""}>${KL[j]}</option>`).join("")}</select>${extra}</div>`; }).join("");
+    body=`<div class="small-muted" style="margin:-6px 0 8px;font-weight:700">До кожного пункту обери літеру. Одна відповідь зайва.</div>`+ch+rows;
+    can=q.left.every((_,i)=>sel[i]!=null&&sel[i]>=0);
+  }
+  if(!done) body+=`<button class="btn" style="width:100%;margin:8px 0 10px" ${can?"":"disabled"} onclick="kCheck('${onAnswer}','${id}')">Перевірити ✓</button>`;
+  const ok=done&&kOk(q,ans);
+  const fb=!done?"":ok?`<div class="fb ok">${praise()}</div>`:`<div class="fb bad">Не зовсім. Правильно: <b>${esc(ansText(q))}</b></div>`;
+  return {body,fb};
+}
+function questionCard(id, order, onAnswer, onSkip, onNext, canSkip){
+  const q = byId[id], ans = picked;
+  let body="", fb="";
+  if(q.t){
+    const cls = ans===null ? "" : ans===q.a ? "ok" : "bad";
+    body = `${q.h?`<details class="hint"><summary>💡 Підказка: словникові форми</summary><div style="padding:6px 2px">${esc(q.h)}</div></details>`:""}
+      <input id="ti" class="tin ${cls}" value="${ans===null?"":esc(typedVal[id]||"")}" ${ans!==null?"disabled":""} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Впиши латиною…" onkeydown="if(event.key==='Enter')typedSubmit('${onAnswer}','${id}')">
+      ${q.dm?decRow(q,id,ans):""}
+      ${ans===null?`<button class="btn" style="width:100%;margin:8px 0 10px" onclick="typedSubmit('${onAnswer}','${id}')">Перевірити ✓</button>`:""}`;
+    fb = ans===null ? "" : ans===q.a ? `<div class="fb ok">${praise()}${q.dm?okNote(q,id):""}</div>`
+      : `<div class="fb bad">Не зовсім. Правильна відповідь: <b>${esc(q.o[q.a])}</b>${q.dm?decFb(q,id):""}${diagnose(q,typedVal[id]||"")}${q.e?`<div class="why">${md(q.e)}</div>`:""}</div>`;
+  } else if(q.k){
+    const r=kRender(q,id,order,ans,onAnswer); body=r.body; fb=r.fb;
+  } else {
+    body = order.map(oi=>{
+      let cls="", mk="";
+      if(ans!==null){ if(oi===q.a){cls="ok";mk="✓";} else if(oi===ans){cls="bad";mk="✗";} }
+      return `<button class="opt ${cls}" ${ans!==null?"disabled":""} onclick="${onAnswer}(${oi})">${esc(q.o[oi])}<span class="mk">${mk}</span></button>`;
+    }).join("");
+    const xm = ans!==null && ans!==q.a && q.x ? q.x[q.o[ans]] : null;
+    fb = ans===null ? "" : ans===q.a ? `<div class="fb ok">${praise()}</div>`
+      : `<div class="fb bad">Не зовсім. Правильна відповідь: <b>${esc(q.o[q.a])}</b>${xm?`<div class="why"><b>Де помилка:</b> ${md(xm)}</div>`:""}${q.e?`<div class="why"><b>Як правильно:</b> ${md(q.e)}</div>`:""}</div>`;
+  }
+  return `<div class="card fade">
+    <div class="small-muted" style="margin-bottom:6px">${esc(CATS[q.cat].icon+" "+CATS[q.cat].name)}</div>
+    <div class="q">${esc(q.q)}</div>${q.img?`<img src="${q.img}" alt="" style="width:100%;border-radius:12px;margin:8px 0">`:""}${body}${fb}
+    <div class="row" style="justify-content:space-between;margin-top:4px">
+      ${ans===null ? `<button class="btn ghost" onclick="${onSkip}()" ${canSkip?"":"disabled"}>Пропустити ⏭</button>`
+                   : `<span></span><button class="btn" onclick="${onNext}()">Далі →</button>`}
+    </div></div>`;
+}
+const PRAISE=["Правильно! 🌸","Так! 💙","Супер! ✨","Чудово! 💜","Молодець! 🌷","Точно! 🫶"];
+let lastPraise = PRAISE[0];
+function praise(){ return lastPraise; }
+function pickPraise(){ lastPraise = PRAISE[Math.floor(Math.random()*PRAISE.length)]; }
+function reviewItem(id,choice){
+  const q=byId[id]; if(!q) return "";
+  if(q.k) return `<div class="review"><div style="font-weight:700;margin-bottom:4px">${esc(q.q)}</div>
+   ${Array.isArray(choice)&&choice.length?`<div style="color:#b84a5d">✗ ${esc(selText(q,choice))}</div>`:`<div class="small-muted">— без відповіді</div>`}
+   <div style="color:#2f8a5c">✓ ${esc(ansText(q))}</div></div>`;
+  return `<div class="review"><div style="font-weight:700;margin-bottom:4px">${esc(q.q)}</div>
+   ${choice!=null && choice!==q.a && q.o[choice]!==undefined?`<div style="color:#b84a5d">✗ ${esc(q.o[choice])}</div>`:""}
+   ${choice===-1?`<div style="color:#b84a5d">✗ неправильно (впиши ще раз)</div>`:""}
+   ${choice==null?`<div class="small-muted">— без відповіді</div>`:""}
+   <div style="color:#2f8a5c">✓ ${esc(q.o[q.a])}</div></div>`;
+}
+
+/* ================== ТРЕНУВАННЯ ПО ТЕМАХ ================== */
+function getSession(scope){
+  let s = S.practice[scope];
+  if(s){ s.queue = s.queue.filter(id=>byId[id]); }
+  if(!s){
+    const qq=qsOf(scope), ids = qq.length&&qq.every(q=>ORDERED.has(q.subj)) ? qq.map(q=>q.id) : shuffle(qq.map(q=>q.id));
+    s = S.practice[scope] = { queue:ids, total:ids.length, answered:{}, skipped:[], opt:{} };
+    save();
+  }
+  return s;
+}
+function optOrder(s,id){
+  if(!s.opt[id]){ s.opt[id] = ORDERED.has(byId[id].subj) ? byId[id].o.map((_,i)=>i) : shuffle(byId[id].o.map((_,i)=>i)); save(); }
+  return s.opt[id];
+}
+function progressOf(scope){
+  const s = S.practice[scope]; if(!s) return {done:0,total:qsOf(scope).length,correct:0};
+  const a = Object.values(s.answered);
+  return {done:a.length,total:s.total,correct:a.filter(x=>x.ok).length};
+}
+function renderPractice(){
+  const sc=view.scope, s=getSession(sc), done=Object.keys(s.answered).length;
+  if(!s.queue.length) return renderPracticeDone(sc,s);
+  const id=s.queue[0];
+  const skippedOthers = s.skipped.filter(x=>x!==id && byId[x]);
+  $app.innerHTML = `
+  <div class="top"><button class="back" onclick="go({name:'home'})">← Назад</button><span class="pill">${Math.min(done+1,s.total)} / ${s.total}</span></div>
+  <div class="small-muted">${esc(scopeName(sc))}</div>
+  <div class="bar" style="margin-bottom:14px"><i style="width:${done/s.total*100}%"></i></div>
+  ${questionCard(id, optOrder(s,id), "pAnswer", "pSkip", "pNext", s.queue.length>1)}
+  ${skippedOthers.length ? `<h2>Пропущені (${skippedOthers.length})</h2>
+    <div class="card"><div class="small-muted" style="margin-bottom:8px">Натисни, щоб повернутись до питання:</div>
+    ${skippedOthers.map(x=>`<button class="opt" style="font-size:15px" ${picked!==null?"disabled":""} onclick="pJump('${x}')">${esc(byId[x].q)}</button>`).join("")}</div>`:""}`;
+}
+function pAnswer(oi){
+  const s=S.practice[view.scope], id=s.queue[0];
+  picked=oi; pickPraise();
+  s.answered[id]={choice:oi, ok:byId[id].k?kOk(byId[id],oi):oi===byId[id].a};
+  s.skipped=s.skipped.filter(x=>x!==id); save(); render();
+}
+function pNext(){ S.practice[view.scope].queue.shift(); save(); picked=null; render(); window.scrollTo(0,0); }
+function pSkip(){ const s=S.practice[view.scope]; const id=s.queue.shift(); s.queue.push(id); if(!s.skipped.includes(id)) s.skipped.push(id); save(); render(); }
+function pJump(id){ const s=S.practice[view.scope]; s.queue=[id,...s.queue.filter(x=>x!==id)]; save(); render(); window.scrollTo(0,0); }
+function renderPracticeDone(sc,s){
+  const a=Object.values(s.answered), ok=a.filter(x=>x.ok).length, pct=a.length?Math.round(ok/a.length*100):0;
+  const wrong=Object.entries(s.answered).filter(([id,v])=>!v.ok && byId[id]);
+  $app.innerHTML = `
+  <div class="top"><button class="back" onclick="go({name:'home'})">← Назад</button></div>
+  <div class="card center fade">
+    <div class="small-muted">${esc(scopeName(sc))} — пройдено!</div>
+    <div class="big">${pct}%</div>
+    <div>${ok} з ${a.length} правильно ${pct>=90?"🏆":pct>=70?"✨":"💪"}</div>
+    <div class="row" style="justify-content:center;margin-top:14px">
+      <button class="btn" onclick="resetScope('${sc}',true)">Пройти ще раз</button>
+      ${wrong.length?`<button class="btn ghost" onclick="retryWrong('${sc}')">Тільки помилки (${wrong.length})</button>`:""}
+    </div>
+  </div>
+  ${wrong.length?`<h2>Над чим попрацювати</h2><div class="card">${wrong.map(([id,v])=>reviewItem(id,v.choice)).join("")}</div>`:""}`;
+}
+function retryWrong(sc){
+  const s=S.practice[sc];
+  const ids=shuffle(Object.entries(s.answered).filter(([id,v])=>!v.ok && byId[id]).map(([id])=>id));
+  ids.forEach(id=>{ delete s.answered[id]; delete s.opt[id]; });
+  s.queue=ids; s.skipped=[]; save(); go({name:"practice",scope:sc});
+}
+function resetScope(sc,open){ delete S.practice[sc]; save(); open?go({name:"practice",scope:sc}):render(); }
+
+/* ================== БЕЗКІНЕЧНИЙ РЕЖИМ ================== */
+function getEndless(sc){
+  let e=S.endless[sc];
+  if(e) e.queue=e.queue.filter(id=>byId[id]);
+  if(!e){ e=S.endless[sc]={queue:shuffle(qsOf(sc).map(q=>q.id)), round:1, n:0, ok:0, streak:0, best:0, cur:null}; save(); }
+  if(!e.queue.length){ e.queue=shuffle(qsOf(sc).map(q=>q.id)); e.round++; e.cur=null; save(); }
+  if(!e.cur || e.cur.id!==e.queue[0]){ e.cur={id:e.queue[0], order:shuffle(byId[e.queue[0]].o.map((_,i)=>i))}; save(); }
+  return e;
+}
+function renderEndless(){
+  const sc=view.scope, e=getEndless(sc), total=qsOf(sc).length, left=e.queue.length;
+  const pct=e.n?Math.round(e.ok/e.n*100):0;
+  $app.innerHTML = `
+  <div class="top"><button class="back" onclick="go({name:'home'})">← Назад</button><span class="pill">∞ Коло ${e.round} · ${total-left+1}/${total}</span></div>
+  <div class="small-muted">${esc(scopeName(sc))}</div>
+  <div class="bar" style="margin-bottom:10px"><i style="width:${(total-left)/total*100}%"></i></div>
+  <div class="stats">
+    <div class="stat"><b>${e.n}</b><span>відповідей</span></div>
+    <div class="stat"><b>${pct}%</b><span>правильно</span></div>
+    <div class="stat"><b>${e.streak}🔥</b><span>серія (рекорд ${e.best})</span></div>
+  </div>
+  ${questionCard(e.cur.id, e.cur.order, "eAnswer", "eSkip", "eNext", left>1)}
+  <p class="small-muted center" style="margin-top:12px">Тут ідуть усі питання вперемішку, жодне не пропадає. Коли пройдеш усі, почнеться нове коло в іншому порядку. Пропущене питання повернеться пізніше в цьому колі.</p>`;
+}
+function eAnswer(oi){
+  const e=S.endless[view.scope], bq=byId[e.cur.id], ok=bq.k?kOk(bq,oi):oi===bq.a;
+  picked=oi; pickPraise(); e.n++; if(ok){e.ok++; e.streak++; e.best=Math.max(e.best,e.streak);} else e.streak=0;
+  save(); render();
+}
+function eNext(){ const e=S.endless[view.scope]; e.queue.shift(); e.cur=null; save(); picked=null; render(); window.scrollTo(0,0); }
+function eSkip(){ const e=S.endless[view.scope]; const id=e.queue.shift(); e.queue.push(id); e.cur=null; save(); render(); }
+
+/* ================== ЕКЗАМЕН ================== */
+let examSize = 20;
+function startExam(sc,size){
+  const ids=shuffle(qsOf(sc).filter(q=>!q.t&&!q.k).map(q=>q.id)).slice(0,Math.min(size,qsOf(sc).filter(q=>!q.t&&!q.k).length));
+  if(!ids.length) return;
+  S.exam={scope:sc, ids, opt:Object.fromEntries(ids.map(id=>[id,shuffle(byId[id].o.map((_,i)=>i))])), ans:{}, cur:0};
+  save(); go({name:"exam"});
+}
+function renderExam(){
+  const e=S.exam; if(!e) return go({name:"home"});
+  e.ids=e.ids.filter(id=>byId[id]); if(e.cur>=e.ids.length) e.cur=0;
+  const id=e.ids[e.cur], q=byId[id], answeredN=Object.keys(e.ans).length;
+  $app.innerHTML = `
+  <div class="top"><button class="back" onclick="go({name:'home'})">← Вийти (збережеться)</button><span class="pill">${answeredN}/${e.ids.length}</span></div>
+  <div class="small-muted">Екзамен · ${esc(scopeName(e.scope))} · питання ${e.cur+1} з ${e.ids.length}</div>
+  <div class="nums">${e.ids.map((x,i)=>`<button class="num ${e.ans[x]!=null?"done":""} ${i===e.cur?"cur":""}" onclick="xGo(${i})">${i+1}</button>`).join("")}</div>
+  <div class="card fade">
+    <div class="small-muted" style="margin-bottom:6px">${esc(CATS[q.cat].icon+" "+CATS[q.cat].name)}</div>
+    <div class="q">${esc(q.q)}</div>${q.img?`<img src="${q.img}" alt="" style="width:100%;border-radius:12px;margin:8px 0">`:""}
+    ${e.opt[id].map(oi=>`<button class="opt ${e.ans[id]===oi?"sel":""}" onclick="xAnswer(${oi})">${esc(q.o[oi])}</button>`).join("")}
+    <div class="row" style="justify-content:space-between;margin-top:4px">
+      <button class="btn ghost" onclick="xSkip()">Пропустити ⏭</button>
+      <button class="btn" onclick="xFinishAsk()">Завершити</button>
+    </div>
+  </div>
+  <p class="small-muted center" style="margin-top:12px">Під час екзамену відповіді не перевіряються — результат і розбір будуть у кінці. Номери вгорі — щоб повернутись до будь-якого питання.</p>
+  <div id="modal"></div>`;
+}
+function xGo(i){ S.exam.cur=i; save(); render(); }
+function xAnswer(oi){
+  const e=S.exam; e.ans[e.ids[e.cur]]=oi;
+  const next=e.ids.findIndex((x,i)=>i>e.cur && e.ans[x]==null), any=e.ids.findIndex(x=>e.ans[x]==null);
+  if(next>=0) e.cur=next; else if(any>=0) e.cur=any;
+  save(); render();
+}
+function xSkip(){
+  const e=S.exam, L=e.ids.length;
+  for(let k=1;k<=L;k++){ const i=(e.cur+k)%L; if(e.ans[e.ids[i]]==null && i!==e.cur){ e.cur=i; save(); return render(); } }
+  e.cur=(e.cur+1)%L; save(); render();
+}
+function modal(html){ document.getElementById("modal").innerHTML=`<div class="modal" onclick="if(event.target===this)this.remove()"><div class="card center">${html}</div></div>`; }
+function xFinishAsk(){
+  const e=S.exam, left=e.ids.filter(x=>e.ans[x]==null).length;
+  modal(`<div style="font-weight:800;font-size:18px;margin-bottom:6px">Завершити екзамен?</div>
+    <div class="small-muted" style="margin-bottom:14px">${left?`Ще без відповіді: ${left}. Вони зарахуються як помилки.`:"Усі питання мають відповідь 👍"}</div>
+    <div class="row" style="justify-content:center"><button class="btn ghost" onclick="this.closest('.modal').remove()">Назад</button>
+    <button class="btn" onclick="xFinish()">Так, завершити</button></div>`);
+}
+const grade12=p=>Math.max(1,Math.round(p*12));
+const grade5=p=>p>=.9?5:p>=.75?4:p>=.6?3:2;
+function xFinish(){
+  const e=S.exam, ok=e.ids.filter(x=>e.ans[x]===byId[x].a).length, p=ok/e.ids.length;
+  S.history.unshift({scope:e.scope, ok, n:e.ids.length, g12:grade12(p), g5:grade5(p), date:new Date().toLocaleDateString("uk-UA"), ids:e.ids, ans:e.ans});
+  S.history=S.history.slice(0,30); S.exam=null; save(); go({name:"examResult",i:0});
+}
+function renderExamResult(){
+  const r=S.history[view.i]; const pct=Math.round(r.ok/r.n*100);
+  const msg=r.g12>=10?"Неймовірно! 🏆":r.g12>=7?"Дуже добре! ✨":r.g12>=4?"Непогано, ще трохи 💪":"Нічого, наступного разу вийде 💙";
+  $app.innerHTML = `
+  <div class="top"><button class="back" onclick="tab='exam';go({name:'home'})">← На головну</button></div>
+  <div class="card center fade">
+    <div class="small-muted">Екзамен · ${esc(scopeName(r.scope))} · ${r.date}</div>
+    <div class="big">${r.g12}<span style="font-size:24px"> / 12</span></div>
+    <div style="font-weight:700">${msg}</div>
+    <div class="small-muted" style="margin-top:6px">${r.ok} з ${r.n} правильно (${pct}%) · за 5-бальною: ${r.g5}</div>
+    <div class="row" style="justify-content:center;margin-top:14px"><button class="btn" onclick="startExam('${r.scope}',${r.n})">Новий екзамен</button></div>
+  </div>
+  <h2>Розбір</h2>
+  <div class="card">${r.ids.map(id=>{ const q=byId[id]; if(!q) return "";
+     return r.ans[id]===q.a?`<div class="review"><div style="font-weight:700">${esc(q.q)}</div><div style="color:#2f8a5c">✓ ${esc(q.o[q.a])}</div></div>`:reviewItem(id,r.ans[id]);
+  }).join("")}</div>`;
+}
+
+/* ================== НАВЧАННЯ ================== */
+const md = t => esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const LEARN_CATS = (cid) => SUBJ.filter(s=>!cid||s.cats.some(c=>c.id===cid)).flatMap(s=>s.cats.filter(c=>c.learn));
+function learnedOf(cid){ return (S.learned||{})[cid]||[]; }
+function toggleLearned(cid,i){
+  S.learned=S.learned||{}; const a=new Set(learnedOf(cid));
+  a.has(i)?a.delete(i):a.add(i); S.learned[cid]=[...a]; save();
+  const el=document.getElementById("li"+i); if(el){ el.classList.toggle("done",a.has(i)); el.querySelector(".lbtn").textContent=a.has(i)?"✓ Вивчено":"Позначити вивченим"; }
+  const p=document.getElementById("lprog"); if(p) p.style.width=(a.size/CATS[cid].learn.length*100)+"%";
+  const t=document.getElementById("lcount"); if(t) t.textContent=a.size+" / "+CATS[cid].learn.length;
+}
+function renderPoints(ps){
+  let out="", lis=[];
+  const flush=()=>{ if(lis.length){ out+=`<ul>${lis.join("")}</ul>`; lis=[]; } };
+  ps.forEach(p=>{
+    if(typeof p==="string") lis.push(`<li>${md(p)}</li>`);
+    else { flush(); out+=`<div class="tw"><table><thead><tr>${p.h.map(h=>`<th>${md(h)}</th>`).join("")}</tr></thead><tbody>${p.r.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?"<b>"+md(c)+"</b>":md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
+  });
+  flush(); return out;
+}
+let searchQ="", qSearchQ="";
+function searchRows(q){
+  q=q.trim().toLowerCase(); if(q.length<2) return [];
+  const res=[];
+  SUBJ.forEach(s=>s.cats.forEach(c=>(c.learn||[]).forEach(it=>it.p.forEach(p=>{
+    if(typeof p!=="string" && p.h.length>=2) p.r.forEach(r=>{ if(r.join(" ").toLowerCase().includes(q)) res.push({c,r,h:p.h}); });
+  }))));
+  const nq=nrm(q);
+  SUBJ.forEach(s=>s.cats.forEach(c=>(c.learn||[]).forEach(it=>{
+    const strs=it.p.filter(p=>typeof p==="string");
+    const hit=nrm(it.t).includes(nq)?it.t:strs.find(p=>nrm(p).includes(nq));
+    if(hit) res.push({c,topic:it.t,snip:hit===it.t?(strs[0]||""):hit});
+  })));
+  return res.slice(0,60);
+}
+const nrm=t=>String(t).toLowerCase().replace(/[’`ʼ]/g,"'");
+function doSearch(v){
+  searchQ=v; const box=document.getElementById("sres"); if(!box) return;
+  const res=searchRows(v);
+  box.innerHTML = v.trim().length<2 ? "" : res.length ? `<div class="card" style="margin-top:8px">${res.map(x=>x.topic?`
+    <div class="review"><div style="font-weight:800">${esc(x.topic)}</div>
+    <div class="small-muted">${md(x.snip.length>180?x.snip.slice(0,180)+"…":x.snip)}</div>
+    <div class="small-muted" style="cursor:pointer" onclick="go({name:'learn',cat:'${x.c.id}'})">${x.c.icon} ${esc(x.c.name)} →</div></div>`:`
+    <div class="review"><div style="font-weight:800">${md(x.r[0])}</div>
+    <div>${x.r.slice(1).map(md).join(" · ")}</div>
+    <div class="small-muted" style="cursor:pointer" onclick="go({name:'learn',cat:'${x.c.id}'})">${x.c.icon} ${esc(x.c.name)} →</div></div>`).join("")}</div>`
+    : `<div class="small-muted" style="margin-top:8px">Нічого не знайдено</div>`;
+}
+function qSearch(v){
+  qSearchQ=v; const box=document.getElementById("qres"); if(!box) return;
+  const q=nrm(v.trim()); if(q.length<2){ box.innerHTML=""; return; }
+  const res=ALL.filter(x=>nrm(x.q).includes(q)||x.o.some(o=>nrm(o).includes(q)));
+  box.innerHTML=res.length?`<div class="small-muted" style="margin:8px 0 4px">Знайдено: ${res.length}${res.length>30?" (показано 30)":""}</div><div class="card">${res.slice(0,30).map(x=>{const c=CATS[x.cat];return `
+    <div class="review"><div style="font-weight:800">${esc(x.q)}</div>
+    <div style="color:#2e7d57;margin-top:4px">✓ ${esc(ansText(x))}</div>
+    ${x.e?`<div class="small-muted" style="margin-top:3px">${md(x.e)}</div>`:""}
+    <div class="small-muted">${c.icon} ${esc(c.name)}</div></div>`;}).join("")}</div>`:`<div class="small-muted" style="margin-top:8px">Нічого не знайдено</div>`;
+}
+function refSearch(v){
+  const q=nrm(v.trim()); let n=0;
+  document.querySelectorAll(".refq").forEach(el=>{ const h=q.length<2||nrm(el.textContent).includes(q); el.style.display=h?"":"none"; if(h)n++; });
+  const c=document.getElementById("refcnt"); if(c) c.textContent=q.length<2?"":"Знайдено: "+n;
+  refQ=v;
+}
+let refQ="";
+function renderLearn(){
+  const c=CATS[view.cat], L=LEARN_CATS(view.cat), idx=L.findIndex(x=>x.id===c.id), done=new Set(learnedOf(c.id));
+  const prev=L[idx-1], next=L[idx+1];
+  $app.innerHTML = `
+  <div class="top"><button class="back" onclick="go({name:'home'})">← Назад</button><span class="pill" id="lcount">${done.size} / ${c.learn.length}</span></div>
+  <div class="small-muted">Тема ${idx+1} з ${L.length}</div>
+  <h1 style="font-size:22px">${c.icon} ${esc(c.name)}</h1>
+  <div class="bar" style="margin:8px 0 16px"><i id="lprog" style="width:${done.size/c.learn.length*100}%"></i></div>
+  <div class="grid">${c.learn.map((it,i)=>`
+    <div class="card lcard fade ${done.has(i)?"done":""}" id="li${i}">
+      <div class="lt"><span class="ln">${i+1}</span>${esc(it.t)}</div>
+      ${renderPoints(it.p)}
+      <button class="btn ghost small lbtn" onclick="toggleLearned('${c.id}',${i})">${done.has(i)?"✓ Вивчено":"Позначити вивченим"}</button>
+    </div>`).join("")}</div>
+  <div class="card center" style="margin-top:16px">
+    <div style="font-weight:800;margin-bottom:4px">Перевір себе 💪</div>
+    <div class="small-muted" style="margin-bottom:12px">${c.questions.length} тестових питань за цією темою</div>
+    <button class="btn" onclick="go({name:'practice',scope:'${c.id}'})">Пройти тести з теми</button>
+  </div>
+  <div class="row" style="justify-content:space-between;margin-top:14px">
+    ${prev?`<button class="btn ghost small" onclick="go({name:'learn',cat:'${prev.id}'})">← ${esc(prev.name)}</button>`:"<span></span>"}
+    ${next?`<button class="btn ghost small" onclick="go({name:'learn',cat:'${next.id}'})">${esc(next.name)} →</button>`:""}
+  </div>`;
+}
+
+/* ================== ГОЛОВНА ================== */
+function setTab(t){ tab=t; if(view.name!=="home") view={name:"home"}; render(); window.scrollTo(0,0); }
+function catCard(sc,name,icon,main){
+  const p=progressOf(sc);
+  return `<div class="card cat ${main?"main":""}" onclick="go({name:'practice',scope:'${sc}'})">
+    <div class="ico">${icon}</div>
+    <div style="flex:1;min-width:0"><div class="t">${esc(name)}</div>
+      <div class="m">${p.done?`${p.done}/${p.total} · правильно ${p.correct}`:`${p.total} питань`}</div>
+      <div class="bar"><i style="width:${p.total?p.done/p.total*100:0}%"></i></div></div>
+    ${p.done?`<button class="btn ghost small" onclick="event.stopPropagation();resetScope('${sc}')" title="Почати спочатку">↺</button>`:""}
+  </div>`;
+}
+function scopeOptions(){
+  return `<option value="all">🌈 Усі предмети</option>` + SUBJ.map(s=>
+    `<optgroup label="${esc(s.name)}"><option value="S:${s.id}">${esc(s.icon+" "+s.name+" — усі теми")}</option>`+
+    s.cats.filter(c=>c.questions.some(q=>!q.t&&!q.k)).map(c=>`<option value="${c.id}">${esc(c.icon+" "+c.name)}</option>`).join("")+`</optgroup>`).join("");
+}
+function renderHome(){
+  let body="";
+  if(tab==="learn"){
+    body = `<div style="margin-top:14px"><input id="sq" class="search" placeholder="🔎 Пошук: aden, -algia, нирка, стрес, 1654…" value="${esc(searchQ)}" oninput="doSearch(this.value)"><div id="sres"></div></div>` +
+      SUBJ.filter(s=>s.cats.some(c=>c.learn)).slice().reverse().map(s=>acc("learn:"+s.id, s.icon+" "+esc(s.name), s.cats.filter(c=>c.learn).length+" тем", `
+      <p class="small-muted" style="margin:0 0 10px">${s.id==="hist"?"Конспекти по роках і періодах: таблиця «рік — подія — значення», ключові поняття й особи. Після кожної теми пройди тест.":s.id==="lat"?"Від азів до відмінювання й перекладу діагнозів, а також усі терміни з твоїх табличок. Спочатку пройди перші 5 тем по порядку.":"Короткі пояснення до кожного питання з переліку до екзамену. Прочитай тему, а потім перевір себе тестами."}</p>
+      <div class="grid">${s.cats.filter(c=>c.learn).map(c=>{ const d=learnedOf(c.id).length, n=c.learn.length;
+        return `<div class="card cat" onclick="go({name:'learn',cat:'${c.id}'})"><div class="ico">${c.icon}</div>
+        <div style="flex:1;min-width:0"><div class="t">${esc(c.name)}</div><div class="m">${d?`вивчено ${d} з ${n}`:`${n} ${n===1?"розділ":n<5?"розділи":"розділів"} · ${c.questions.length} тестів`}</div>
+        <div class="bar"><i style="width:${d/n*100}%"></i></div></div></div>`;}).join("")}</div>`)).join("");
+  } else if(tab==="practice"){
+    body = `<div style="margin-top:14px"><input id="qsq" class="search" placeholder="🔎 Пошук по питаннях і відповідях…" value="${esc(qSearchQ)}" oninput="qSearch(this.value)"><div id="qres"></div></div>` + SUBJ.map(s=>acc("test:"+s.id, s.icon+" "+esc(s.name), s.cats.length+" тем", `<div class="grid">
+      ${catCard("S:"+s.id, "Усі теми: "+s.name+" (вперемішку)", "🌈", true)}
+      ${s.cats.map(c=>catCard(c.id,c.name,c.icon)).join("")}</div>`)).join("");
+  } else if(tab==="cases"){
+    body = `<p class="small-muted" style="margin:10px 0">Екзаменаційні білети «Теорія та технології оздоровчо-рекреаційної активності»: ситуаційна задача (5 пунктів) і навичка з усним поясненням. Пишеш відповіді, а після здачі я розбираю їх як викладач: оцінка за 12-бальною шкалою, що правильно, що виправити, як краще написати.</p><div class="grid">`+
+      CASES.map(c=>{ const st=(S.cases||{})[c.id]; const g=st&&st.res&&st.res.grade!=null?`<span class="badge">${st.res.grade}/12</span>`:(st&&(st.a||[]).some(x=>x&&x.trim())?`<span class="badge" style="background:#fff3cf">чернетка</span>`:"");
+        return `<div class="card cat" onclick="openCase(${c.id})"><div class="ico">📋</div><div style="flex:1;min-width:0"><div class="t">Білет №${c.id}</div><div class="m">${esc(c.title)}</div></div>${g}</div>`; }).join("")+`</div>`;
+  } else if(tab==="ref"){
+    const ans=p=>{ let h="",ul=false; p.forEach(l=>{ const b=/^- /.test(l); if(b&&!ul){h+="<ul>";ul=true;} if(!b&&ul){h+="</ul>";ul=false;} h+=b?`<li>${md(l.slice(2))}</li>`:`<p>${md(l)}</p>`; }); return h+(ul?"</ul>":""); };
+    body = `<p class="small-muted" style="margin:10px 0">Довідка: питання з педагогіки й психології (екзаменаційний перелік) та історії України, рівень 3 (готові правильні відповіді, щоб завчити). Просто гортай або шукай.</p><input class="search" placeholder="🔎 Пошук по довідці: стрес, емпатія, зворотний зв'язок…" value="${esc(refQ)}" oninput="refSearch(this.value)"><div id="refcnt" class="small-muted" style="margin:6px 2px"></div>`+
+      (REF||[]).map(g=>g.items.map(it=>`<div class="refq"><div class="refn">${g.lbl||("Тема "+g.id.slice(1))} · питання ${it.n}</div><div class="refh">${esc(it.q)}</div><div class="refans">${ans(it.p)}</div></div>`).join("")).join("");
+  } else if(tab==="sheets"){
+    body = acc("sheet:scheme","📐 Схема відмінювання термінів","усі відмінки, крім Voc.",schemeHtml())+acc("sheet:lat","🏛️ Латина","4 завдання",`<p class="small-muted" style="margin:0 0 10px">Завдання у вигляді таблиць, як у самостійній: слова даю я, відповіді вписуєш ти. Після перевірки пояснюю кожну помилку.</p><div class="grid">`+
+      Object.entries(SHEETS).map(([k,K])=>`<div class="card cat" onclick="startSheet('${k}')"><div class="ico">${K.icon}</div><div style="flex:1;min-width:0"><div class="t">${K.name}</div><div class="m">${K.short}</div></div></div>`).join("")+`</div>`);
+  } else if(tab==="endless"){
+    const sc=S.endlessScope||"all";
+    const scopes=[["all","🌈 Усе"],...SUBJ.map(s=>["S:"+s.id,s.icon+" "+s.name])];
+    const e=S.endless[sc];
+    body = `<div class="card" style="margin-top:14px">
+      <div style="font-weight:800;font-size:18px">∞ Безкінечний режим</div>
+      <div class="small-muted" style="margin-top:4px">Усі питання вперемішку без кінця: жодне не загубиться, а після кожного кола порядок новий.</div>
+      <div class="chips">${scopes.map(([v,n])=>`<button class="chip ${sc===v?"on":""}" onclick="S.endlessScope='${v}';save();render()">${esc(n)}</button>`).join("")}</div>
+      ${e?`<div class="stats"><div class="stat"><b>${e.n}</b><span>відповідей</span></div><div class="stat"><b>${e.n?Math.round(e.ok/e.n*100):0}%</b><span>правильно</span></div><div class="stat"><b>${e.best}🔥</b><span>рекорд серії</span></div></div>`:""}
+      <div class="row"><button class="btn" style="flex:1" onclick="go({name:'endless',scope:'${sc}'})">${e?"Продовжити":"Почати"} (${qsOf(sc).length} питань)</button>
+      ${e?`<button class="btn ghost" onclick="delete S.endless['${sc}'];save();render()">↺</button>`:""}</div>
+    </div>`;
+  } else {
+    body = `${S.exam?`<div class="card" style="margin-top:14px"><div style="font-weight:700">Є незавершений екзамен</div>
+      <div class="small-muted" style="margin-bottom:10px">${esc(scopeName(S.exam.scope))} · відповіді ${Object.keys(S.exam.ans).length}/${S.exam.ids.length}</div>
+      <div class="row"><button class="btn" onclick="go({name:'exam'})">Продовжити</button>
+      <button class="btn ghost" onclick="S.exam=null;save();render()">Скасувати</button></div></div>`:""}
+    <div class="card" style="margin-top:14px">
+      <div style="font-weight:800;font-size:18px">📝 Міні-екзамен</div>
+      <div class="small-muted">Випадкові питання, відповіді перевіряються в кінці, оцінка за 12-бальною шкалою.</div>
+      <label class="l">Тема</label><select id="exScope">${scopeOptions()}</select>
+      <label class="l">Кількість питань</label>
+      <div class="chips" style="margin:0">${[10,20,30,50].map(n=>`<button class="chip ${examSize===n?"on":""}" onclick="examSize=${n};document.querySelectorAll('#szc .chip').forEach(b=>b.classList.toggle('on',b.textContent==='${n}'))">${n}</button>`).join("")}</div>
+      <button class="btn" style="width:100%;margin-top:14px" onclick="startExam(document.getElementById('exScope').value,examSize)">Почати екзамен</button>
+    </div>
+    ${S.history.length?`<h2>Мої результати</h2><div class="card">${S.history.map((r,i)=>`
+      <div class="hist" onclick="go({name:'examResult',i:${i}})"><span>${r.date} · ${esc(scopeName(r.scope))}</span><b style="white-space:nowrap">${r.g12}/12</b></div>`).join("")}</div>`:""}`;
+  }
+  $app.innerHTML = `
+  <h1>Привіт! 💙</h1>
+  <p class="sub">${ALL.length} тестових питань: анатомія, гігієна, педагогіка й психологія, основи фізичної терапії, теорія (ОРА), латина, історія України, громадянська. Вчи, тренуйся або перевір себе.</p>
+  <div class="seg"><button class="${tab==="learn"?"on":""}" onclick="setTab('learn')">📖 Вчити</button><button class="${tab==="practice"?"on":""}" onclick="setTab('practice')">Тести</button>
+    <button class="${tab==="sheets"?"on":""}" onclick="setTab('sheets')">✍️ Таблиці</button>
+    <button class="${tab==="cases"?"on":""}" onclick="setTab('cases')">📋 Кейси</button>
+    <button class="${tab==="ref"?"on":""}" onclick="setTab('ref')">📘 Довідка</button>
+    <button class="${tab==="endless"?"on":""}" onclick="setTab('endless')">∞</button>
+    <button class="${tab==="exam"?"on":""}" onclick="setTab('exam')">Екзамен</button></div>
+  ${body}
+  <div class="center" style="margin-top:28px"><button class="btn ghost small" onclick="resetAllAsk()">Почати все спочатку</button></div>
+  <div id="modal"></div>`;
+  if(tab==="learn" && searchQ) doSearch(searchQ);
+  if(tab==="practice" && qSearchQ) qSearch(qSearchQ);
+  if(tab==="ref" && refQ) refSearch(refQ);
+  const chipsBox=document.querySelector('.chips[style="margin:0"]'); if(chipsBox) chipsBox.id="szc";
+}
+function resetAllAsk(){
+  modal(`<div style="font-weight:800;font-size:18px;margin-bottom:6px">Скинути весь прогрес?</div>
+    <div class="small-muted" style="margin-bottom:14px">Усі відповіді, екзамени й результати буде видалено.</div>
+    <div class="row" style="justify-content:center"><button class="btn ghost" onclick="this.closest('.modal').remove()">Ні</button>
+    <button class="btn" onclick="S=fresh();save();go({name:'home'})">Так, спочатку</button></div>`);
+}
+
+let TASKS=null, SH=null, REF=null, CASES=[], CS=null, caseTimer=null;
+function acc(key,title,sub,inner){ const open=!!(S.open&&S.open[key]); return `<div class="acc ${open?"":"closed"}" data-k="${key}"><div class="acch" onclick="toggleAcc(this.parentNode)"><span class="chev">▾</span><span class="acct">${title}</span><span class="accs">${sub||""}</span></div><div class="accb">${inner}</div></div>`; }
+function toggleAcc(el){ const closed=el.classList.toggle("closed"); (S.open=S.open||{})[el.dataset.k]=!closed; save(); }
+const CNAME={Nom:"Nom.",Gen:"Gen.",Dat:"Dat.",Acc:"Acc.",Abl:"Abl."}, C5=["Nom","Gen","Dat","Acc","Abl"];
+const cl=k=>{const [c,n]=k.split("-");return CNAME[c]+" "+(n==="s"?"sing.":"pl.");};
+const clFull=k=>{const [c,n]=k.split("-");return ({Nom:"Nominativus",Gen:"Genitivus",Dat:"Dativus",Acc:"Accusativus",Abl:"Ablativus"})[c]+" "+(n==="s"?"singularis (однина)":"pluralis (множина)");};
+const ALLK=[]; ["s","p"].forEach(n=>C5.forEach(c=>ALLK.push(c+"-"+n)));
+const joinF=(t,k)=>t.forms[k].map(x=>x.c).join(" ");
+const wOf=(t,k)=>t.forms[k].map((x,i)=>({c:x.c,n:x.n,f:t.f[i]}));
+const NCASE=[["Nom","Nominativus (хто? що?)"],["Gen","Genitivus (кого? чого?)"],["Dat","Dativus (кому? чому?)"],["Acc","Accusativus (кого? що?)"],["Abl","Ablativus (ким? чим?)"]];
+function tb(head,rows,cls){ return `<div class="sch"><table class="et ${cls||""}"><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map((c,i)=>i===0?`<td class="l">${c}</td>`:`<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`; }
+function endTables(){
+  const nS=[["Nom","-a","-us","-um","різне*","-us","-es"],["Gen","-ae","-i","-i","-is","-us","-ei"],["Dat","-ae","-o","-o","-i","-ui","-ei"],["Acc","-am","-um","-um (=Nom)","-em (n=Nom)","-um","-em"],["Abl","-a","-o","-o","-e (n: -i)","-u","-e"]];
+  const nP=[["Nom","-ae","-i","-a","-es (n: -a)","-us","-es"],["Gen","-arum","-orum","-orum","-um / -ium","-uum","-erum"],["Dat","-is","-is","-is","-ibus","-ibus","-ebus"],["Acc","-as","-os","-a","-es (n: -a)","-us","-es"],["Abl","-is","-is","-is","-ibus","-ibus","-ebus"]];
+  const nH=["","I<br><small>arteria</small>","II ч.<br><small>ramus</small>","II с.<br><small>ligamentum</small>","III<br><small>pars, os</small>","IV<br><small>processus</small>","V<br><small>facies</small>"];
+  const a1S=[["Nom","-us (-er)","-a","-um"],["Gen","-i","-ae","-i"],["Dat","-o","-ae","-o"],["Acc","-um","-am","-um"],["Abl","-o","-a","-o"]];
+  const a1P=[["Nom","-i","-ae","-a"],["Gen","-orum","-arum","-orum"],["Dat","-is","-is","-is"],["Acc","-os","-as","-a"],["Abl","-is","-is","-is"]];
+  const a2S=[["Nom","-is","-e","-or","-us","-ns","-ns"],["Gen","-is","-is","-oris","-oris","-ntis","-ntis"],["Dat","-i","-i","-ori","-ori","-nti","-nti"],["Acc","-em","-e","-orem","-us","-ntem","(=Nom)"],["Abl","-i","-i","-ore","-ore","-nti","-nti"]];
+  const a2P=[["Nom","-es","-ia","-ores","-ora","-ntes","-ntia"],["Gen","-ium","-ium","-orum","-orum","-ntium","-ntium"],["Dat","-ibus","-ibus","-oribus","-oribus","-ntibus","-ntibus"],["Acc","-es","-ia","-ores","-ora","-ntes","-ntia"],["Abl","-ibus","-ibus","-oribus","-oribus","-ntibus","-ntibus"]];
+  const aH=["","ч.","ж.","с."], a2H=["","ч./ж.<br><small>-is</small>","с.<br><small>-e</small>","ч./ж.<br><small>-ior</small>","с.<br><small>-ius</small>","ч./ж.<br><small>-ns</small>","с.<br><small>-ns</small>"];
+  return `<div class="sub">Іменники · однина (Singularis)</div>${tb(nH,nS)}
+  <div class="sub">Іменники · множина (Pluralis)</div>${tb(nH,nP)}
+  <div class="small-muted" style="margin:2px 0 8px">* У III відміні Nom. sing. різний (pars, os, caput, cavitas…), тому ЗАВЖДИ дивись на Gen. sing. зі словника. Gen. pl. має -ium, якщо в основі два приголосні (pars → partium, os → ossium), а також у парноскладових на -is/-es.</div>
+  <div class="sub">Прикметники I групи (-us, -a, -um): rectus, latus, dexter</div>
+  <div class="small-muted">Однина</div>${tb(aH,a1S)}<div class="small-muted">Множина</div>${tb(aH,a1P)}
+  <div class="sub">Прикметники II групи й інші: однина</div>${tb(a2H,a2S)}
+  <div class="sub">Прикметники II групи й інші: множина</div>${tb(a2H,a2P)}
+  <div class="small-muted" style="margin:2px 0 8px">II група: articularis, e · frontalis, e. Порівняльний ступінь: major, jus · superior, ius. Дієприкметники на -ns: ascendens, recurrens.</div>`;
+}
+function exTable(idx,fixed,steps){
+  const t=TASKS.terms[idx]; if(!t) return "";
+  const rows=C5.map(c=>`<tr><td class="l">${CNAME[c]}</td>`+["s","p"].map(n=>{ const w=t.forms[c+"-"+n].map(x=>x.c); const m=w.length-fixed; return `<td>${esc(w.slice(0,m).join(" "))}${fixed?` <span class="fx">${esc(w.slice(m).join(" "))}</span>`:""}</td>`; }).join("")+`</tr>`).join("");
+  return `<div class="ex"><div class="exh">${esc(t.nom)} <span class="small-muted">— ${esc(t.ua)}</span></div><div class="small-muted" style="margin:2px 0 6px">${esc(t.hint)}</div><div class="sch"><table class="et"><tr><th></th><th>sing.</th><th>plur.</th></tr>${rows}</table></div><ol class="stp">${steps.map(s=>`<li>${s}</li>`).join("")}</ol></div>`;
+}
+function schemeHtml(){
+  return `<div class="sch-wrap">
+  <div class="sub">Як відмінювати термін: 4 кроки</div>
+  <ol class="stp">
+   <li><b>Розбери термін на слова.</b> Знайди <b>головний іменник</b> (зазвичай перший), <b>прикметники</b> (узгоджені означення) і <b>залежний іменник у Gen.</b> (наприклад, <i>ossis pubis</i>, <i>humeri</i>, <i>vertebrae</i>).</li>
+   <li><b>Для кожного слова дістань словникові форми</b> (Nom., Gen. sing., рід). За закінченням Gen. sing. визнач відміну іменника: <b>-ae → I, -i → II, -is → III, -us → IV, -ei → V</b>. Основа = Gen. sing. без закінчення (<i>pes, ped|is</i> → ped-).</li>
+   <li><b>Прикметник узгоджується з іменником у роді, числі й відмінку</b>, але закінчення він бере <b>зі своєї групи</b>: -us, -a, -um → I група; -is, -e → II група; -ior/-ius, -ns теж окремо. Рід прикметника = рід головного іменника (<i>fossa</i> ж. → <i>cranialis, media</i> у жіночому роді).</li>
+   <li><b>Залежний іменник у Gen. не змінюється ніколи</b> (ні за відмінком, ні за числом): <i>ramus superior <u>ossis pubis</u></i> → <i>rami superioris <u>ossis pubis</u></i>. Змінюй лише головне слово та його прикметники.</li>
+  </ol>
+  <div class="tip"><b>Правила, що рятують:</b><br>• Середній рід: Nom. = Acc. і в однині, і в множині; у множині Nom./Acc. закінчуються на <b>-a</b> (-ia у прикметників II групи).<br>• Dat. і Abl. множини однакові.<br>• Abl. sing.: прикметники II групи й на -ns мають <b>-i</b> (articulari, ascendenti), а порівняльний ступінь — <b>-e</b> (superiore).<br>• Voc. (кличний) у цій схемі не потрібен.</div>
+  <div class="sub">Таблиці закінчень</div>
+  ${endTables()}
+  <div class="sub">Розібрані приклади</div>
+  ${exTable(25,0,["<b>fossa</b>, ae f: I відміна, ж. рід. Основа foss-. Gen. sing. fossae, Acc. sing. fossam, Gen. pl. fossarum.","<b>cranialis, e</b>: II група, у ж. роді: Nom. -is, Gen. -is, Dat./Abl. -i, Acc. -em; множина -es, -ium, -ibus.","<b>media</b> (medius, a, um): I група, ж. рід, закінчення як у I відміні: mediae, mediam, mediarum.","Усі три слова стоять в одному відмінку й числі: <i>fossae cranialis mediae</i>."])}
+  ${exTable(35,0,["<b>os, ossis n</b>: III відміна, середній рід. Основа oss- береться з Gen. sing., а не з Nom.","Середній рід: Acc. sing. = Nom. (<i>os frontale</i>), Nom./Acc. pl. = <i>ossa frontalia</i>.","Abl. sing. <i>osse</i>; Gen. pl. <i>ossium</i> (-ium, бо в основі два приголосні -ss-).","<b>frontalis, e</b>: II група, середній рід: Nom./Acc. -e, Gen. -is, Dat./Abl. -i, pl. Nom./Acc. -ia, Gen. -ium."])}
+  ${exTable(7,2,["<b>ramus, i m</b>: II відміна → rami, ramo, ramum, ramorum.","<b>superior, ius</b>: порівняльний ступінь: Gen. -ioris, Dat. -iori, Acc. -iorem, Abl. -iore, pl. -iores, -iorum, -ioribus.","<b>ossis pubis</b> — залежне слово в Gen. Воно <b>не змінюється</b> в жодному відмінку (виділено сірим)."])}
+  </div>`;
+}
+function hintTable(kind){
+  if(kind==="clin"||kind==="clinrev") return `<details class="hint2"><summary>📊 Підказка: сполучна -o-</summary><div class="sch-wrap"><div class="tip">Між двома терміноелементами ставимо <b>-o-</b>, якщо другий починається з <b>приголосної</b> (hepat<b>o</b>megalia, oste<b>o</b>malacia). Якщо з <b>голосної</b>, -o- не потрібна (nephr<b>itis</b>, gloss<b>ectomia</b>).</div>
+   ${tb(["ТЕ","значення"],[["-itis","запалення"],["-ectomia","вирізання"],["-algia","біль"],["-logia","наука"],["-pathia","захворювання"],["-rrhagia","кровотеча"],["-plegia","параліч"],["-megalia","збільшення"],["-stenosis","звуження"],["-ptosis","опущення"],["-phobia","страх"],["-therapia","лікування"]])}</div></details>`;
+  return `<details class="hint2"><summary>📊 Підказка: таблиця закінчень і кроки</summary><div class="sch-wrap">
+   <div class="tip"><b>Кроки:</b> 1) знайди головне слово й залежні Gen. · 2) за Gen. sing. визнач відміну й основу · 3) прикметник: рід як в іменника, закінчення зі своєї групи · 4) залежний Gen. не змінюй.</div>${endTables()}</div></details>`;
+}
+
+const SHEETS={
+ paradigm:{icon:"📋",name:"Повна таблиця відмінювання",short:"Один термін — усі 5 відмінків, однина й множина",
+  task:"<b>Суть завдання.</b> Дано термін у Nom. sing. Заповни таблицю: впиши форми терміна в усіх відмінках однини (ліворуч) і множини (праворуч). Спершу з'ясуй за словниковими формами відміну й рід іменника та групу прикметника (кнопка 💡). Усі слова терміна мають стояти в одному відмінку й числі (залежне слово в Gen. не змінюється)."},
+ translate:{icon:"🔤",name:"Переклади латиною",short:"Українська назва → латинський термін і початкові форми слів",
+  task:"<b>Суть завдання.</b> Ліворуч — українська назва. 1) Впиши відповідний латинський термін у Nom. sing.: головний іменник першим, потім прикметники, потім залежний іменник у Gen. (якщо він є). 2) Нижче впиши <b>початкові (словникові) форми всіх слів терміна</b> за порядком слів: у іменника Nom., Gen. sing. і рід (<i>pes, pedis m</i>), у прикметника — усі форми (<i>dexter, tra, trum</i> або <i>articularis, e</i>). Роздільники не важливі."},
+ clinrev:{icon:"🔬",name:"Розбери клінічний термін",short:"Латинський термін → переклад, терміноелементи, їх значення",
+  task:"<b>Суть завдання.</b> Ліворуч — клінічний термін латиною. Заповни три поля: 1) <b>переклад українською</b>; 2) <b>терміноелементи</b> (початкові форми), з яких складається термін, за порядком, наприклад <i>oste(o)- + -malacia</i>; 3) <b>значення кожного терміноелемента</b> за порядком, наприклад <i>кістка + розм'якшення</i>. Сполучну -o- можна писати в дужках або без них."},
+ clin:{icon:"🧪",name:"Однослівні клінічні терміни",short:"Утвори термін із терміноелементів",
+  task:"<b>Суть завдання.</b> Ліворуч — значення клінічного терміна. Утвори однослівний латинський термін із терміноелементів. Пам'ятай про сполучну -o-: вона потрібна, якщо другий ТЕ починається з приголосної."}
+};
+function startSheet(kind){
+  const T=TASKS.terms, items=[];
+  const rnd=a=>a[Math.floor(Math.random()*a.length)];
+  if(kind==="paradigm"){ const t=rnd(T); items.push({t}); }
+  else if(kind==="form"){ shuffle(T.slice()).slice(0,8).forEach(t=>items.push({t,k:rnd(ALLK.filter(x=>x!=="Nom-s"))})); }
+  else if(kind==="identify"){ shuffle(T.slice()).slice(0,8).forEach(t=>{const k=rnd(ALLK); const g=joinF(t,k); items.push({t,k,g,ok:ALLK.filter(x=>joinF(t,x)===g)});}); }
+  else if(kind==="translate"){ shuffle(T.slice()).slice(0,8).forEach(t=>items.push({t})); }
+  else if(kind==="clinrev"){ shuffle(TASKS.clin.slice()).slice(0,5).forEach(c=>items.push({c})); }
+  else { shuffle(TASKS.clin.slice()).slice(0,8).forEach(c=>items.push({c})); }
+  SH={kind,items,vals:{},checked:false,res:{}};
+  go({name:"sheet"});
+}
+const UAN=s=>String(s||"").toLowerCase().replace(/[ʼ'’`´]/g,"").replace(/видален\S*|висічен\S*|вирізан\S*|відсічен\S*/g,"вирізан").replace(/терап\S*/g,"лікув").replace(/вчен\S*/g,"наук").replace(/хвороб\S*|патолог\S*/g,"захворюв");
+const keyOk=(v,groups)=>{ const t=UAN(v); return !!t.trim() && groups.every(g=>g.some(st=>t.includes(UAN(st)))); };
+const meanOk=(v,te)=>{ const t=UAN(v); return !!t.trim() && te.every(x=>UAN(x.m).split(/\s+/).filter(w=>w.length>=3).every(w=>t.includes(w.slice(0,Math.max(3,Math.min(5,w.length-1)))))); };
+const teClean=x=>String(x||"").toLowerCase().replace(/\(([^)]*)\)/g,"$1").replace(/[^a-zа-я]+/g," ").trim();
+const teOk=(v,te)=>{ const tk=normT(String(v||"").replace(/\(([^)]*)\)/g,"$1")).split(" ").filter(Boolean); if(tk.length!==te.length) return false;
+  return te.every((x,i)=>{ const m=x.l.match(/^-?([a-z]+)(?:\(([a-z]+)\))?-?$/i); const base=m[1].toLowerCase(), opt=(m[2]||"").toLowerCase(); const vs=[base,base+opt,base+"o"]; return vs.includes(tk[i]); }); };
+const dtok=x=>normT(x||"");
+function readSheet(){
+  document.querySelectorAll("#shtab [data-i]").forEach(el=>{ SH.vals[el.dataset.i]=el.value; });
+}
+function checkSheet(){
+  readSheet(); SH.checked=true; SH.res={};
+  const K=SH.kind;
+  if(K==="paradigm"){
+    const t=SH.items[0].t;
+    ALLK.forEach(k=>{ if(k==="Nom-s") return; const v=SH.vals[k]||""; SH.res[k]=normT(v)===normT(joinF(t,k)); });
+  } else SH.items.forEach((it,i)=>{
+    const v=SH.vals[i]||"";
+    if(K==="form") SH.res[i]=normT(v)===normT(joinF(it.t,it.k));
+    else if(K==="identify") SH.res[i]=it.ok.includes(v);
+    else if(K==="translate"){ SH.res[i]=normT(v)===normT(it.t.nom); SH.res["d"+i]=dtok(SH.vals["d"+i])===dtok(it.t.hint); }
+    else if(K==="clinrev"){ const c=it.c; SH.res["a"+i]=keyOk(SH.vals["a"+i],c.k); SH.res["b"+i]=teOk(SH.vals["b"+i],c.te); SH.res["c"+i]=meanOk(SH.vals["c"+i],c.te); }
+    else SH.res[i]=normT(v).replace(/ /g,"")===normT(it.c.lat).replace(/ /g,"");
+  });
+  renderSheet(); window.scrollTo(0,document.querySelector(".score").offsetTop-10);
+}
+function whyText(w,ans,val){
+  return `<div>Правильно: <b>${esc(ans)}</b></div>`+(String(val||"").trim()?diagnose({w},val):`<div class="why">Поле порожнє.</div>`);
+}
+function renderSheet(){
+  const K=SHEETS[SH.kind], ck=SH.checked, V=SH.vals, R=SH.res;
+  const cls=ok=>ck?(ok?"ok":"bad"):"";
+  const hint=t=>`<details class="hint"><summary>💡</summary>${esc(t.hint)}</details>`;
+  let tbl="", expl="", total=0, good=0;
+  const dis=ck?"disabled":"";
+  const inp=(id,val,c)=>`<input class="tin ${c}" data-i="${id}" value="${esc(val||"")}" ${dis} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="впиши…">`;
+  if(SH.kind==="paradigm"){
+    const t=SH.items[0].t;
+    const cell=(k)=>k==="Nom-s"?`<b>${esc(t.nom)}</b>`:inp(k,V[k],cls(R[k]))+(ck&&!R[k]?`<div class="corr">✓ ${esc(joinF(t,k))}</div>`:"");
+    tbl=`<div class="small-muted" style="margin:6px 0">Термін: <b>${esc(t.nom)}</b> — «${esc(t.ua)}»${hint(t)}</div>
+      <table><tr><th>Відмінок</th><th>Singularis</th><th>Pluralis</th></tr>${C5.map(c=>`<tr><td class="l">${CNAME[c]}</td><td>${cell(c+"-s")}</td><td>${cell(c+"-p")}</td></tr>`).join("")}</table>`;
+    if(ck){ ALLK.forEach(k=>{ if(k==="Nom-s") return; total++; if(R[k]) good++; else expl+=`<tr class="exp"><td colspan="3"><b>${clFull(k)}</b><br>${String(V[k]||"").trim()?diagnose({w:wOf(t,k)},V[k]):`<div class="why">Поле порожнє.</div>`}</td></tr>`; }); }
+  } else {
+    const head=SH.kind==="identify"?["Форма (дано)","Відмінок і число"]:SH.kind==="translate"?["Українською","Латиною (Nom. sing.)"]:SH.kind==="clin"?["Значення","Термін латиною"]:SH.kind==="clinrev"?["Термін латиною","Твої відповіді"]:["Термін (Nom. sing.)","Потрібна форма"];
+    let rows="";
+    SH.items.forEach((it,i)=>{
+      let left,right,exp="",ok=R[i];
+      if(SH.kind==="form"){ left=`${esc(it.t.nom)}<small>${esc(it.t.ua)}</small>${hint(it.t)}`; right=`<div class="lab">${clFull(it.k)}</div>${inp(i,V[i],cls(ok))}`;
+        if(ck&&!ok) exp=whyText(wOf(it.t,it.k),joinF(it.t,it.k),V[i]); }
+      else if(SH.kind==="identify"){ left=esc(it.g); right=`<select data-i="${i}" class="${cls(ok)}" ${dis}><option value="">— обери —</option>${ALLK.map(k=>`<option value="${k}" ${V[i]===k?"selected":""}>${cl(k)}</option>`).join("")}</select>`;
+        if(ck&&!ok){ const v=V[i]; exp=`<div>Форма <b>«${esc(it.g)}»</b> — це <b>${it.ok.map(cl).join(" або ")}</b></div>`+(v?`<div class="why">Ти обрала ${cl(v)}, а для цього відмінка було б «${esc(joinF(it.t,v))}».</div>`:`<div class="why">Відповідь не обрано.</div>`)+`<div class="why">${it.t.forms[it.ok[0]].map(x=>md(x.n)).join("<br>")}</div>`; } }
+      else if(SH.kind==="translate"){ const dok=R["d"+i]; left=esc(it.t.ua);
+        right=`<div class="lab">Термін, Nom. sing.</div>${inp(i,V[i],cls(ok))}<div class="lab" style="margin-top:6px">Початкові форми слів</div>${inp("d"+i,V["d"+i],cls(dok)).replace('placeholder="впиши…"','placeholder="напр. pes, pedis m · dexter, tra, trum"')}`;
+        if(ck&&!ok) exp+=whyText(wOf(it.t,"Nom-s"),it.t.nom,V[i]);
+        if(ck&&!dok) exp+=`<div style="margin-top:6px">Початкові форми: <b>${esc(it.t.hint)}</b></div><div class="why">${String(V["d"+i]||"").trim()?"Перевір, чи записала всі слова терміна за порядком, у кожного — Nom., Gen. sing. і рід (іменник) або всі форми (прикметник).":"Поле порожнє."}</div>`;
+        if(ck){ total++; if(dok) good++; } }
+      else if(SH.kind==="clinrev"){ const c=it.c, ra=R["a"+i], rb=R["b"+i], rc=R["c"+i]; left=`<b>${esc(c.lat)}</b>`;
+        const f=(id,lab,ph,r)=>`<div class="lab"${id[0]!=="a"?' style="margin-top:6px"':""}>${lab}</div>`+inp(id,V[id],cls(r)).replace('placeholder="впиши…"',`placeholder="${ph}"`);
+        right=f("a"+i,"Переклад українською","переклад…",ra)+f("b"+i,"Терміноелементи","oste(o)- + -malacia",rb)+f("c"+i,"Значення ТЕ","кістка + розм'якшення",rc);
+        if(ck){ total+=3; good+=(ra?1:0)+(rb?1:0)+(rc?1:0);
+          const bad=[]; if(!ra) bad.push(`Переклад: <b>${esc(c.ua)}</b>`); if(!rb) bad.push(`Терміноелементи: <b>${esc(c.te.map(x=>x.l).join(" + "))}</b>`); if(!rc) bad.push(`Значення ТЕ: <b>${esc(c.te.map(x=>x.m).join(" + "))}</b>`);
+          if(bad.length) exp=bad.map(x=>`<div>${x}</div>`).join("")+`<div class="why">${md(c.e)}</div>`; } }
+      else { left=esc(it.c.ua); right=inp(i,V[i],cls(ok)); if(ck&&!ok) exp=whyText([{c:it.c.lat,n:it.c.e,f:{}}],it.c.lat,V[i]); }
+      if(ck&&SH.kind!=="clinrev"){ total++; if(ok) good++; }
+      rows+=`<tr><td class="l">${left}</td><td>${right}</td></tr>`+(exp?`<tr class="exp"><td colspan="2">${exp}</td></tr>`:"");
+    });
+    tbl=`<table><tr><th>${head[0]}</th><th>${head[1]}</th></tr>${rows}</table>`;
+  }
+  if(SH.kind==="paradigm"&&ck) tbl=tbl.replace("</table>",expl+"</table>");
+  $app.innerHTML=`<div class="sh"><div class="row" style="justify-content:space-between;margin-top:8px"><button class="btn ghost small" onclick="go({name:'home'})">← Назад</button><span class="small-muted">${K.icon}</span></div>
+    <h2 style="margin:10px 0 0">${K.name}</h2><div class="task">${K.task}</div>${hintTable(SH.kind)}
+    <div id="shtab">${tbl}</div>
+    ${ck?`<div class="score">${good===total?"🎉 ":""}Правильно ${good} з ${total}</div>
+      <div class="row"><button class="btn" onclick="startSheet('${SH.kind}')">Нове завдання</button>${good<total?`<button class="btn ghost" onclick="SH.checked=false;renderSheet()">Виправити й перевірити ще раз</button>`:""}</div>`
+    :`<button class="btn" style="width:100%;margin-top:14px" onclick="checkSheet()">Перевірити ✓</button>`}</div>`;
+}
+
+function caseSt(id){ S.cases=S.cases||{}; return S.cases[id]||(S.cases[id]={a:[],res:null}); }
+function openCase(id){ CS={c:CASES.find(x=>x.id===id),busy:false,err:""}; go({name:"case"}); window.scrollTo(0,0); }
+function caseInput(el){ const st=caseSt(CS.c.id); st.a[+el.dataset.i]=el.value; clearTimeout(caseTimer); caseTimer=setTimeout(save,400); }
+function caseUnits(c){ return c.items.concat([c.skill]); }
+function renderCase(){
+  const c=CS.c, st=caseSt(c.id), res=st.res, units=caseUnits(c), ro=res?"readonly":"";
+  const fb=(i)=>{ const r=res&&res.items&&res.items[i]; if(!r) return "";
+    const u=units[i];
+    return `<div class="fb s${r.score}"><div class="v">${r.score===2?"✓ Зараховано":r.score===1?"~ Частково":"✗ Не зараховано"} · ${r.score}/2</div><div>${esc(r.comment||"")}</div>${r.improve?`<div class="imp"><b>Як краще:</b> ${esc(r.improve)}</div>`:""}
+      <details style="margin-top:6px"><summary style="cursor:pointer;font-weight:700">Еталонна відповідь</summary><div style="margin-top:4px">${esc(u.ref)}</div><div class="small-muted" style="margin-top:4px">Ключові положення:</div><ul>${u.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></details></div>`; };
+  const refOnly=(i)=>{ if(!(res&&res.local)) return ""; const u=units[i]; return `<div class="fb s1"><div class="v">Еталонна відповідь</div><div>${esc(u.ref)}</div><div class="small-muted" style="margin-top:4px">Ключові положення:</div><ul>${u.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`; };
+  const ta=(i,ph)=>`<textarea data-i="${i}" ${ro} placeholder="${ph}" oninput="caseInput(this)">${esc(st.a[i]||"")}</textarea>`;
+  const q=c.items.map((it,i)=>`<div class="cq"><div class="qt">${it.n}. ${esc(it.q)}</div>${ta(i,"Твоя відповідь…")}${res&&!res.local?fb(i):refOnly(i)}</div>`).join("");
+  const sk=c.skill, si=c.items.length;
+  const head=res&&res.grade!=null?`<div class="grade"><div class="small-muted">Оцінка викладача</div><div class="big">${res.grade} / 12</div><div class="sumtxt">${esc(res.summary||"")}</div>
+     ${(res.strengths||[]).length?`<div class="sumtxt"><b>Що добре:</b><ul>${res.strengths.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+     ${(res.fix||[]).length?`<div class="sumtxt"><b>Що виправити:</b><ul>${res.fix.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}</div>`:
+     (res&&res.local?`<div class="grade"><div class="sumtxt">Автоматичний розбір недоступний у цьому вікні, тож звір свої відповіді з еталоном нижче й оціни себе сама.</div></div>`:"");
+  const filled=units.filter((_,i)=>(st.a[i]||"").trim()).length;
+  $app.innerHTML=`<div class="case"><div class="row" style="justify-content:space-between;margin-top:8px"><button class="btn ghost small" onclick="setTab('cases')">← До білетів</button><span class="small-muted">Заповнено ${filled}/${units.length}</span></div>
+   <h2 style="margin:10px 0 2px">Білет №${c.id}: ${esc(c.title)}</h2><div class="small-muted">Теорія та технології оздоровчо-рекреаційної активності</div>
+   ${head}
+   <h3 style="margin:14px 0 4px">Письмова ситуаційна задача</h3><div class="scn">${esc(c.scenario)}</div>${q}
+   <div class="skill"><h3 style="margin:0 0 4px">Навичка з усним поясненням</h3><div style="font-weight:700">${esc(sk.title)}</div><div style="margin:6px 0;line-height:1.5">${esc(sk.task)}</div><div class="small-muted" style="margin-bottom:8px"><b>Оснащення:</b> ${esc(sk.equip.replace(/^Оснащення:\s*/,""))}</div>
+     <div class="small-muted" style="margin-bottom:6px">Напиши, що саме ти скажеш і зробиш під час демонстрації (ключові фрази, дії, порядок).</div>${ta(si,"Що ти скажеш і покажеш…")}${res&&!res.local?fb(si):refOnly(si)}</div>
+   ${CS.err?`<div class="fb s0" style="border-radius:12px;padding:10px 12px;margin:8px 0">${esc(CS.err)}</div>`:""}
+   ${res?`<div class="row"><button class="btn ghost" onclick="reopenCase()">✏️ Виправити й здати ще раз</button><button class="btn ghost" onclick="setTab('cases')">До білетів</button></div>`
+        :`<button class="btn" style="width:100%" ${CS.busy?"disabled":""} onclick="submitCase()">${CS.busy?"Викладач перевіряє… ⏳":"Здати на перевірку ✓"}</button>`}</div>`;
+}
+function reopenCase(){ const st=caseSt(CS.c.id); st.res=null; save(); CS.err=""; renderCase(); window.scrollTo(0,0); }
+async function submitCase(){
+  const c=CS.c, st=caseSt(c.id), units=caseUnits(c);
+  document.querySelectorAll(".case textarea").forEach(el=>{ st.a[+el.dataset.i]=el.value; }); save();
+  if(!units.some((_,i)=>(st.a[i]||"").trim())){ CS.err="Спершу напиши хоча б одну відповідь."; renderCase(); return; }
+  CS.err=""; CS.busy=true; renderCase();
+  let sample=null; try{ sample=window.claude&&await window.claude.use("sample"); }catch(e){}
+  if(!sample){ CS.busy=false; st.res={local:true}; save(); renderCase(); window.scrollTo(0,0); return; }
+  const data=units.map((u,i)=>`### Пункт ${i+1}${i===units.length-1?" (навичка з усним поясненням)":""}: ${i===units.length-1?u.title+". "+u.task:u.q}
+Еталонна відповідь: ${u.ref}
+Ключові положення: ${u.pts.join("; ")}
+Відповідь студентки: ${(st.a[i]||"").trim().slice(0,2500)||"(порожньо)"}`).join("\n\n");
+  const prompt=`Ти — вимогливий, але доброзичливий викладач курсу «Теорія та технології оздоровчо-рекреаційної активності» для студентів фізичної терапії. Перевір письмові відповіді студентки на екзаменаційний білет №${c.id} «${c.title}».
+
+Ситуаційна задача: ${c.scenario}
+
+${data}
+
+Правила оцінювання кожного пункту:
+- score 2 — відповідь правильна, по суті повна, містить основні ключові положення; 1 — частково правильна, неповна, неточна або надто загальна; 0 — порожня, хибна або не по суті.
+- Еталон і ключові положення — орієнтир, а не єдиний варіант. Якщо студентка пише інакше, але по суті правильно, безпечно й відповідно до умови задачі — став 2. Не вимагай дослівного збігу.
+- Для обчислень перевір числа. Звертай увагу на безпеку: не ставити діагнозів, не змінювати лікування, не призначати ліків, у разі тривожних симптомів — припинити активність і звернутися по допомогу (103).
+- comment: 1–3 речення українською: що в відповіді правильно, а що хибно чи пропущено, з поясненням чому. Звертайся до студентки на «ти».
+- improve: 1–2 речення: як краще написати або що додати; якщо відповідь добра — порожній рядок.
+- Для пункту навички оціни логіку, зрозумілість, безпеку, наявність перевірки розуміння.
+Відповідай ЛИШЕ JSON без пояснень і без markdown:
+{"items":[{"score":0,"comment":"","improve":""}, ... рівно ${units.length} об'єктів у порядку пунктів],"summary":"загальний висновок викладача 2–3 речення","strengths":["..."],"fix":["..."]}`;
+  try{
+    const out=await sample.json(prompt,{modelTier:"default",cache:false});
+    const arr=(out&&out.items)||[]; if(arr.length!==units.length) throw new Error("bad");
+    const items=arr.map((r,i)=>({score:(st.a[i]||"").trim()?Math.max(0,Math.min(2,Math.round(+r.score||0))):0,comment:String(r.comment||""),improve:String(r.improve||"")}));
+    st.res={items,grade:items.reduce((a,b)=>a+b.score,0),summary:String(out.summary||""),strengths:(out.strengths||[]).map(String).slice(0,5),fix:(out.fix||[]).map(String).slice(0,5)};
+    st.done=Date.now();
+  }catch(e){
+    const code=e&&e.code; CS.err=code==="not_granted"?"Перевірку викладачем не дозволено у цьому вікні. Ти можеш звірити відповіді з еталоном.":code==="rate_limited"?"Забагато запитів. Зачекай хвилинку й спробуй ще раз.":"Не вдалося отримати розбір. Спробуй ще раз.";
+    if(code==="not_granted"){ st.res={local:true}; CS.err=""; }
+  }
+  CS.busy=false; save(); renderCase(); window.scrollTo(0,0);
+}
+function render(){ ({home:renderHome, learn:renderLearn, practice:renderPractice, endless:renderEndless, exam:renderExam, examResult:renderExamResult, sheet:renderSheet, case:renderCase}[view.name])(); }
+
+(function(){ const _r=render; render=function(){ S.lp=picked; S.tab=tab; _r(); save(); }; })();
+let restoreY=0, _st=null; addEventListener("scroll",()=>{ clearTimeout(_st); _st=setTimeout(()=>{ S.sy=Math.round(window.scrollY); save(); },400); },{passive:true});
+Promise.all([window.__restore.then(()=>0), fetch("questions.json").then(r=>r.json()), fetch("tasks.json").then(r=>r.json()).catch(()=>null), fetch("ref.json").then(r=>r.json()).catch(()=>null), fetch("cases.json").then(r=>r.json()).catch(()=>[])]).then(([_r,data,tk,rf,cs])=>{
+  SUBJ=data; TASKS=tk; REF=rf; CASES=cs||[];
+  data.forEach(s=>s.cats.forEach(c=>{ CATS[c.id]=c; c.questions.forEach((q,i)=>{ const x={...q,id:c.id+"-"+i,cat:c.id,subj:s.id}; ALL.push(x); byId[x.id]=x; }); }));
+  if(S.endlessScope!=="all" && !(S.endlessScope.startsWith("S:")?SUBJ.some(x=>"S:"+x.id===S.endlessScope):CATS[S.endlessScope])) S.endlessScope="all";
+  if(S.exam && S.exam.ids.some(id=>!byId[id])) S.exam=null;
+  Object.keys(S.endless||{}).forEach(k=>{ if(k!=="all" && !k.startsWith("S:") && !CATS[k]) delete S.endless[k]; });
+  try{ const lv=S.lv; if(lv && ((lv.name==="practice"&&CATS[lv.scope]) || (lv.name==="endless"&&(lv.scope==="all"||CATS[lv.scope]||SUBJ.some(x=>"S:"+x.id===lv.scope))) || (lv.name==="exam"&&S.exam) || lv.name==="sheet" || lv.name==="case")){ view=lv; picked=(S.lp===undefined?null:S.lp); restoreY=S.sy||0; } if(S.tab) tab=S.tab; }catch(e){}
+  save(); render(); if(restoreY) setTimeout(()=>window.scrollTo(0,restoreY),80);
+}).catch(()=>{ $app.innerHTML='<div class="loading">Не вдалося завантажити тести 😔 Онови сторінку.</div>'; });
+</script>
+<style>.opt.kb{outline:3px solid #6b8cff;outline-offset:2px}</style>
+<script>
+(function(){
+  var idx=-1,sig="";
+  function card(){ var cs=document.querySelectorAll(".card"); for(var i=0;i<cs.length;i++) if(cs[i].querySelector("button.opt")) return cs[i]; return null; }
+  function opts(c){ return Array.prototype.filter.call(c.querySelectorAll("button.opt"),function(b){ return !b.disabled && !b.closest(".rv") && b.offsetParent!==null && b.style.fontSize!=="15px"; }); }
+  function btn(c,re){ var bs=document.querySelectorAll("button"); for(var i=0;i<bs.length;i++){ var b=bs[i]; if(!b.disabled&&re.test(b.textContent)&&b.offsetParent!==null) return b; } return null; }
+  function mark(o){ o.forEach(function(b,i){ b.classList.toggle("kb",i===idx); }); if(o[idx]&&o[idx].scrollIntoView) o[idx].scrollIntoView({block:"nearest"}); }
+  document.addEventListener("keydown",function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey) return;
+    var t=e.target; if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable)) return;
+    if(document.querySelector(".modal,[role=dialog]")) return;
+    var k=e.key; if(["ArrowDown","ArrowUp","Enter"," ","1","2","3","4","5","6"].indexOf(k)<0) return;
+    var c=card(); if(!c) return; var o=opts(c);
+    var s=(c.textContent||"").slice(0,80)+o.length; if(s!==sig){ sig=s; idx=-1; }
+    var done=!!c.querySelector(".fb");
+    if(k==="ArrowDown"||k==="ArrowUp"){ if(!o.length) return; e.preventDefault(); idx=idx<0?(k==="ArrowDown"?0:o.length-1):(idx+(k==="ArrowDown"?1:-1)+o.length)%o.length; mark(o); return; }
+    if(/^[1-6]$/.test(k)){ var n=+k-1; if(o[n]){ e.preventDefault(); idx=-1; o.forEach(function(x){x.classList.remove("kb");}); o[n].click(); } return; }
+    if(k===" "){ if(idx>=0&&o[idx]){ e.preventDefault(); o[idx].click(); setTimeout(function(){ var c2=card(); if(c2){ var o2=opts(c2); if(o2.length&&idx<o2.length) mark(o2); } },60); } return; }
+    if(k==="Enter"){
+      e.preventDefault();
+      if(!done){ var ch=btn(c,/Перевірити/); if(ch){ ch.click(); return; } var anyCh=false,all=document.querySelectorAll("button"); for(var z=0;z<all.length;z++) if(/Перевірити/.test(all[z].textContent)&&all[z].offsetParent!==null) anyCh=true; if(anyCh) return; if(idx>=0&&o[idx]){ var b1=o[idx]; idx=-1; b1.click(); return; } }
+      if(done&&idx>=0&&o[idx]){ var bb=o[idx]; idx=-1; bb.click(); return; }
+      var nx=btn(c,/Далі|Завершити/); if(nx){ nx.click(); return; }
+      if(idx>=0&&o[idx]) o[idx].click();
+    }
+  });
+  new MutationObserver(function(){ var c=card(); if(!c) return; var o=opts(c); var s=(c.textContent||"").slice(0,80)+o.length; if(s!==sig){ sig=s; idx=-1; } else if(idx>=0) mark(o); }).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<style>
+#bkb{position:fixed;right:12px;bottom:12px;z-index:50;width:44px;height:44px;border-radius:50%;border:1px solid #d8d2f0;background:#fff;box-shadow:0 2px 10px #0002;font-size:20px;cursor:pointer}
+#bkm{position:fixed;inset:0;z-index:60;background:#0006;display:none;align-items:center;justify-content:center;padding:16px}
+#bkm .bx{background:#fff;border-radius:18px;padding:16px;max-width:420px;width:100%;max-height:90vh;overflow:auto;color:#222;font-family:inherit}
+#bkm textarea{width:100%;height:110px;font-size:12px;border:1px solid #ccc;border-radius:10px;padding:8px;box-sizing:border-box;margin:6px 0}
+#bkm button.b{padding:10px 14px;border-radius:12px;border:0;background:#7b6cf0;color:#fff;font-weight:700;margin:4px 6px 4px 0;font-size:15px}
+#bkm button.g{background:#eee;color:#333}
+#bkm .m{font-size:13px;color:#555;margin:4px 0}
+</style>
+<button id="bkb" title="Зберегти / відновити прогрес" aria-label="Зберегти або відновити прогрес">💾</button>
+<div id="bkm"><div class="bx">
+<div style="font-weight:800;font-size:17px">💾 Збереження прогресу</div>
+<div class="m">Якщо прогрес зникає після закриття Safari — натисни «Отримати код», скопіюй його (наприклад, у Нотатки). Потім можна вставити код сюди й натиснути «Відновити».</div>
+<button class="b" id="bkGet">Отримати код</button><button class="b g" id="bkCopy">Копіювати</button>
+<textarea id="bkTa" placeholder="Тут з’явиться код. Або встав сюди збережений код і натисни «Відновити»" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+<button class="b" id="bkSet">Відновити</button><button class="b g" id="bkClose">Закрити</button>
+<div class="m" id="bkMsg"></div></div></div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)}, ta=$("bkTa"), msg=function(t){$("bkMsg").textContent=t};
+  function b64(u8){ var s="",i; for(i=0;i<u8.length;i+=8192) s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192)); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+  function unb64(s){ s=s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length%4) s+="="; var b=atob(s),u=new Uint8Array(b.length),i; for(i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
+  async function pipe(u8,Cls){ var st=new Blob([u8]).stream().pipeThrough(new Cls("gzip")); return new Uint8Array(await new Response(st).arrayBuffer()); }
+  async function enc(){ var u8=new TextEncoder().encode(JSON.stringify(S)); if(window.CompressionStream) return "QZ1:"+b64(await pipe(u8,CompressionStream)); return "QZ0:"+b64(u8); }
+  async function dec(c){ c=c.replace(/\s+/g,""); var m=c.slice(0,4), u8=unb64(c.slice(4)); if(m==="QZ1:") u8=await pipe(u8,DecompressionStream); else if(m!=="QZ0:") throw 0; return JSON.parse(new TextDecoder().decode(u8)); }
+  $("bkb").onclick=function(){ $("bkm").style.display="flex"; msg(""); };
+  $("bkClose").onclick=function(){ $("bkm").style.display="none"; };
+  $("bkGet").onclick=async function(){ try{ ta.value=await enc(); ta.focus(); ta.select(); msg("Готово. Натисни «Копіювати» і збережи код."); }catch(e){ msg("Не вдалося створити код."); } };
+  $("bkCopy").onclick=async function(){ if(!ta.value){ try{ ta.value=await enc(); }catch(e){} } ta.focus(); ta.select(); try{ ta.setSelectionRange(0,ta.value.length); }catch(e){} var ok=false; try{ ok=document.execCommand("copy"); }catch(e){} if(!ok&&navigator.clipboard){ try{ await navigator.clipboard.writeText(ta.value); ok=true; }catch(e){} } msg(ok?"Скопійовано ✅":"Виділи код і скопіюй вручну."); };
+  $("bkSet").onclick=async function(){ try{ var o=await dec(ta.value); if(!o||!o.practice) throw 0; if(!confirm("Замінити поточний прогрес збереженим?")) return; S=Object.assign(fresh(),o); S._t=Date.now(); save(); msg("Відновлено ✅ Оновлюю…"); setTimeout(function(){ location.reload(); },600); }catch(e){ msg("Код не підходить. Встав його повністю."); } };
+})();
+</script>
+</body>
+</html>

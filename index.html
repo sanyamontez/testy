@@ -193,11 +193,15 @@ const $app = document.getElementById("app");
 /* scope: "all" | "S:anat" | id категорії */
 function qsOf(scope){
   if(scope==="all") return ALL;
+  if(scope==="G1") return ALL.filter(q=>q.subj==="gr"&&/^gr[1-9]$/.test(q.cat));
+  if(scope==="GA") return ALL.filter(q=>q.subj==="gr");
   if(scope.startsWith("S:")) return ALL.filter(q=>q.subj===scope.slice(2));
   return ALL.filter(q=>q.cat===scope);
 }
 function scopeName(scope){
   if(scope==="all") return "Усі предмети";
+  if(scope==="G1") return "🏛️ Громадянська — 1 рівень";
+  if(scope==="GA") return "🏛️ Громадянська — усі рівні разом";
   if(scope.startsWith("S:")){ const s=SUBJ.find(x=>x.id===scope.slice(2)); return s.icon+" "+s.name+" — усі теми"; }
   return CATS[scope] ? CATS[scope].icon+" "+CATS[scope].name : "Тема";
 }
@@ -481,9 +485,10 @@ function eSkip(){ const e=S.endless[view.scope]; const id=e.queue.shift(); e.que
 /* ================== ЕКЗАМЕН ================== */
 let examSize = 20;
 function startExam(sc,size){
-  const ids=shuffle(qsOf(sc).filter(q=>!q.t&&!q.k).map(q=>q.id)).slice(0,Math.min(size,qsOf(sc).filter(q=>!q.t&&!q.k).length));
+  const exOk=q=>(sc==="G1"||sc==="GA")?!q.t:(!q.t&&!q.k), pool=qsOf(sc).filter(exOk);
+  const ids=shuffle(pool.map(q=>q.id)).slice(0,Math.min(size,pool.length));
   if(!ids.length) return;
-  S.exam={scope:sc, ids, opt:Object.fromEntries(ids.map(id=>[id,shuffle(byId[id].o.map((_,i)=>i))])), ans:{}, cur:0};
+  S.exam={scope:sc, ids, opt:Object.fromEntries(ids.map(id=>[id,(byId[id].k==="open"||byId[id].k==="match")?[]:shuffle(byId[id].o.map((_,i)=>i))])), ans:{}, cur:0};
   save(); go({name:"exam"});
 }
 function renderExam(){
@@ -497,15 +502,30 @@ function renderExam(){
   <div class="card fade">
     <div class="small-muted" style="margin-bottom:6px">${esc(CATS[q.cat].icon+" "+CATS[q.cat].name)}</div>
     <div class="q">${esc(q.q)}</div>${q.img?`<img src="${q.img}" alt="" style="width:100%;border-radius:12px;margin:8px 0">`:""}
-    ${e.opt[id].map(oi=>`<button class="opt ${e.ans[id]===oi?"sel":""}" onclick="xAnswer(${oi})">${esc(q.o[oi])}</button>`).join("")}
+    ${q.k?xK(q,id,e):e.opt[id].map(oi=>`<button class="opt ${e.ans[id]===oi?"sel":""}" onclick="xAnswer(${oi})">${esc(q.o[oi])}</button>`).join("")}
     <div class="row" style="justify-content:space-between;margin-top:4px">
-      <button class="btn ghost" onclick="xSkip()">Пропустити ⏭</button>
+      <button class="btn ghost" onclick="xSkip()">${q.k?"Далі →":"Пропустити ⏭"}</button>
       <button class="btn" onclick="xFinishAsk()">Завершити</button>
     </div>
   </div>
   <p class="small-muted center" style="margin-top:12px">Під час екзамену відповіді не перевіряються — результат і розбір будуть у кінці. Номери вгорі — щоб повернутись до будь-якого питання.</p>
   <div id="modal"></div>`;
 }
+function xK(q,id,e){
+  const sel=e.ans[id]||[];
+  if(q.k==="open") return `<div class="small-muted" style="margin:-6px 0 8px;font-weight:700">Варіантів немає. Напиши відповідь своїми словами.</div><textarea id="xo" rows="3" style="width:100%;box-sizing:border-box;padding:12px;font:inherit;font-size:17px;border:2px solid var(--line);border-radius:14px;resize:vertical;margin-bottom:10px" placeholder="Твоя відповідь…" oninput="xOpen(this.value)">${esc(sel[0]||"")}</textarea>`;
+  if(q.k==="multi") return `<div class="small-muted" style="margin:-6px 0 10px;font-weight:700">Обери правильних відповідей: ${q.c.length} (обрано ${sel.length})</div>`+e.opt[id].map(oi=>`<button class="opt ${sel.includes(oi)?"sel":""}" onclick="xMulti(${oi})">${esc(q.o[oi])}</button>`).join("");
+  if(q.k==="match"){
+    const ch=`<div class="kch">${q.o.map((t,j)=>`<div><b>${KL[j]}.</b> ${esc(t)}</div>`).join("")}</div>`;
+    const rows=q.left.map((t,i)=>{ const v=sel[i]==null?-1:sel[i]; return `<div class="krow"><div class="lt">${i+1}. ${esc(t)}</div><select onchange="xMatch(${i},this.value)"><option value="-1">— обери —</option>${q.o.map((_,j)=>`<option value="${j}" ${v===j?"selected":""}>${KL[j]}</option>`).join("")}</select></div>`; }).join("");
+    return `<div class="small-muted" style="margin:-6px 0 8px;font-weight:700">До кожного пункту обери літеру. Одна відповідь зайва.</div>`+ch+rows;
+  }
+  return "";
+}
+function xRefresh(){ const e=S.exam; if(!e) return; const p=document.querySelector(".top .pill"); if(p) p.textContent=Object.keys(e.ans).length+"/"+e.ids.length; document.querySelectorAll(".nums .num").forEach((b,i)=>b.classList.toggle("done",e.ans[e.ids[i]]!=null)); }
+function xOpen(v){ const e=S.exam,id=e.ids[e.cur]; if(v.trim()) e.ans[id]=[v]; else delete e.ans[id]; save(); xRefresh(); }
+function xMulti(oi){ const e=S.exam,id=e.ids[e.cur],a=(e.ans[id]||[]).slice(),k=a.indexOf(oi); if(k>=0) a.splice(k,1); else a.push(oi); if(a.length) e.ans[id]=a; else delete e.ans[id]; save(); render(); }
+function xMatch(i,v){ const e=S.exam,id=e.ids[e.cur],q=byId[id],a=(e.ans[id]||q.left.map(()=>-1)).slice(); a[i]=+v; if(a.every(x=>x<0)) delete e.ans[id]; else e.ans[id]=a; save(); render(); }
 function xGo(i){ S.exam.cur=i; save(); render(); }
 function xAnswer(oi){
   const e=S.exam; e.ans[e.ids[e.cur]]=oi;
@@ -529,7 +549,7 @@ function xFinishAsk(){
 const grade12=p=>Math.max(1,Math.round(p*12));
 const grade5=p=>p>=.9?5:p>=.75?4:p>=.6?3:2;
 function xFinish(){
-  const e=S.exam, ok=e.ids.filter(x=>e.ans[x]===byId[x].a).length, p=ok/e.ids.length;
+  const e=S.exam, ok=e.ids.filter(x=>byId[x].k?kOk(byId[x],e.ans[x]):e.ans[x]===byId[x].a).length, p=ok/e.ids.length;
   S.history.unshift({scope:e.scope, ok, n:e.ids.length, g12:grade12(p), g5:grade5(p), date:new Date().toLocaleDateString("uk-UA"), ids:e.ids, ans:e.ans});
   S.history=S.history.slice(0,30); S.exam=null; save(); go({name:"examResult",i:0});
 }
@@ -547,7 +567,7 @@ function renderExamResult(){
   </div>
   <h2>Розбір</h2>
   <div class="card">${r.ids.map(id=>{ const q=byId[id]; if(!q) return "";
-     return r.ans[id]===q.a?`<div class="review"><div style="font-weight:700">${esc(q.q)}</div><div style="color:#2f8a5c">✓ ${esc(q.o[q.a])}</div></div>`:reviewItem(id,r.ans[id]);
+     return (q.k?kOk(q,r.ans[id]):r.ans[id]===q.a)?`<div class="review"><div style="font-weight:700">${esc(q.q)}</div><div style="color:#2f8a5c">✓ ${esc(q.k?ansText(q):q.o[q.a])}</div></div>`:reviewItem(id,r.ans[id]);
   }).join("")}</div>`;
 }
 
@@ -654,7 +674,7 @@ function catCard(sc,name,icon,main){
   </div>`;
 }
 function scopeOptions(){
-  return `<option value="all">🌈 Усі предмети</option>` + SUBJ.map(s=>
+  return `<option value="all">🌈 Усі предмети</option>` + (SUBJ.some(s=>s.id==="gr")?`<optgroup label="Громадянська — екзамени"><option value="G1">🏛️ Громадянська — 1 рівень</option><option value="GA">🏛️ Громадянська — усі рівні разом</option></optgroup>`:"") + SUBJ.map(s=>
     `<optgroup label="${esc(s.name)}"><option value="S:${s.id}">${esc(s.icon+" "+s.name+" — усі теми")}</option>`+
     s.cats.filter(c=>c.questions.some(q=>!q.t&&!q.k)).map(c=>`<option value="${c.id}">${esc(c.icon+" "+c.name)}</option>`).join("")+`</optgroup>`).join("");
 }
@@ -1003,38 +1023,6 @@ Promise.all([window.__restore.then(()=>0), fetch("questions.json").then(r=>r.jso
     }
   });
   new MutationObserver(function(){ var c=card(); if(!c) return; var o=opts(c); var s=(c.textContent||"").slice(0,80)+o.length; if(s!==sig){ sig=s; idx=-1; } else if(idx>=0) mark(o); }).observe(document.body,{childList:true,subtree:true});
-})();
-</script>
-<style>
-#bkb{position:fixed;right:12px;bottom:12px;z-index:50;width:44px;height:44px;border-radius:50%;border:1px solid #d8d2f0;background:#fff;box-shadow:0 2px 10px #0002;font-size:20px;cursor:pointer}
-#bkm{position:fixed;inset:0;z-index:60;background:#0006;display:none;align-items:center;justify-content:center;padding:16px}
-#bkm .bx{background:#fff;border-radius:18px;padding:16px;max-width:420px;width:100%;max-height:90vh;overflow:auto;color:#222;font-family:inherit}
-#bkm textarea{width:100%;height:110px;font-size:12px;border:1px solid #ccc;border-radius:10px;padding:8px;box-sizing:border-box;margin:6px 0}
-#bkm button.b{padding:10px 14px;border-radius:12px;border:0;background:#7b6cf0;color:#fff;font-weight:700;margin:4px 6px 4px 0;font-size:15px}
-#bkm button.g{background:#eee;color:#333}
-#bkm .m{font-size:13px;color:#555;margin:4px 0}
-</style>
-<button id="bkb" title="Зберегти / відновити прогрес" aria-label="Зберегти або відновити прогрес">💾</button>
-<div id="bkm"><div class="bx">
-<div style="font-weight:800;font-size:17px">💾 Збереження прогресу</div>
-<div class="m">Якщо прогрес зникає після закриття Safari — натисни «Отримати код», скопіюй його (наприклад, у Нотатки). Потім можна вставити код сюди й натиснути «Відновити».</div>
-<button class="b" id="bkGet">Отримати код</button><button class="b g" id="bkCopy">Копіювати</button>
-<textarea id="bkTa" placeholder="Тут з’явиться код. Або встав сюди збережений код і натисни «Відновити»" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
-<button class="b" id="bkSet">Відновити</button><button class="b g" id="bkClose">Закрити</button>
-<div class="m" id="bkMsg"></div></div></div>
-<script>
-(function(){
-  var $=function(i){return document.getElementById(i)}, ta=$("bkTa"), msg=function(t){$("bkMsg").textContent=t};
-  function b64(u8){ var s="",i; for(i=0;i<u8.length;i+=8192) s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192)); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
-  function unb64(s){ s=s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length%4) s+="="; var b=atob(s),u=new Uint8Array(b.length),i; for(i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
-  async function pipe(u8,Cls){ var st=new Blob([u8]).stream().pipeThrough(new Cls("gzip")); return new Uint8Array(await new Response(st).arrayBuffer()); }
-  async function enc(){ var u8=new TextEncoder().encode(JSON.stringify(S)); if(window.CompressionStream) return "QZ1:"+b64(await pipe(u8,CompressionStream)); return "QZ0:"+b64(u8); }
-  async function dec(c){ c=c.replace(/\s+/g,""); var m=c.slice(0,4), u8=unb64(c.slice(4)); if(m==="QZ1:") u8=await pipe(u8,DecompressionStream); else if(m!=="QZ0:") throw 0; return JSON.parse(new TextDecoder().decode(u8)); }
-  $("bkb").onclick=function(){ $("bkm").style.display="flex"; msg(""); };
-  $("bkClose").onclick=function(){ $("bkm").style.display="none"; };
-  $("bkGet").onclick=async function(){ try{ ta.value=await enc(); ta.focus(); ta.select(); msg("Готово. Натисни «Копіювати» і збережи код."); }catch(e){ msg("Не вдалося створити код."); } };
-  $("bkCopy").onclick=async function(){ if(!ta.value){ try{ ta.value=await enc(); }catch(e){} } ta.focus(); ta.select(); try{ ta.setSelectionRange(0,ta.value.length); }catch(e){} var ok=false; try{ ok=document.execCommand("copy"); }catch(e){} if(!ok&&navigator.clipboard){ try{ await navigator.clipboard.writeText(ta.value); ok=true; }catch(e){} } msg(ok?"Скопійовано ✅":"Виділи код і скопіюй вручну."); };
-  $("bkSet").onclick=async function(){ try{ var o=await dec(ta.value); if(!o||!o.practice) throw 0; if(!confirm("Замінити поточний прогрес збереженим?")) return; S=Object.assign(fresh(),o); S._t=Date.now(); save(); msg("Відновлено ✅ Оновлюю…"); setTimeout(function(){ location.reload(); },600); }catch(e){ msg("Код не підходить. Встав його повністю."); } };
 })();
 </script>
 </body>
